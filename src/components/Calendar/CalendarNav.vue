@@ -80,7 +80,7 @@ const selectedYearGroup = ref(getYearGroupIndex(page.value.year));
 const navContainer = ref<IQuerySelector | null>(null);
 
 function focusFirstItem() {
-	// Use setTimeout instead of $nextTick so it plays nice with popperjs
+	// Use setTimeout instead of $nextTick so the popover is positioned (async) before focusing
 	setTimeout(() => {
 		if (navContainer.value == null) return;
 		// Set focus on the first enabled nav item
@@ -219,6 +219,10 @@ onMounted(() => focusFirstItem());
 .vc-nav-title,
 .vc-nav-arrow,
 .vc-nav-item {
+	/* Reset browser button styles so apps without a CSS reset match the theme */
+	font-family: inherit;
+	color: inherit;
+	background-color: transparent;
 	font-size: var(--vc-text-sm);
 	margin: 0;
 	cursor: pointer;

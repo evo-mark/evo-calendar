@@ -1,4 +1,4 @@
-import type { Placement } from '@popperjs/core';
+import type { Middleware, Placement } from '@floating-ui/dom';
 import type { ComponentPublicInstance, Directive, DirectiveBinding } from 'vue';
 import { elementContains, on, resolveEl } from './helpers';
 
@@ -14,7 +14,10 @@ export interface PopoverOptions {
 	force: boolean;
 	target: unknown;
 	placement: Placement;
-	modifiers: any;
+	/** Floating UI middleware. A `flip` or `shift` here replaces the default one. */
+	middleware: Middleware[];
+	/** @deprecated Popper.js modifiers are no longer supported, use `middleware` */
+	modifiers: unknown;
 	data: any;
 	showDelay: number;
 	hideDelay: number;
@@ -27,8 +30,8 @@ export interface PopoverState {
 	transition: string;
 	placement: Placement;
 	direction: string;
-	positionFixed: false;
-	modifiers: any[];
+	positionFixed: boolean;
+	middleware: Middleware[];
 	isInteractive: boolean;
 	visibility: PopoverVisibility;
 	isHovered: boolean;

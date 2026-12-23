@@ -39,6 +39,7 @@
 </template>
 
 <script setup lang="ts">
+import { flip } from '@floating-ui/dom';
 import { computed } from 'vue';
 import { useCalendar } from '../../use/calendar';
 import { Page } from '../../utils/page';
@@ -73,7 +74,7 @@ const navPopoverOptions = computed(() => {
 		id: navPopoverId.value,
 		visibility: navVisibility.value,
 		placement: navPopoverPlacement.value,
-		modifiers: [{ name: 'flip', options: { fallbackPlacements: ['bottom'] } }],
+		middleware: [flip({ fallbackPlacements: ['bottom'] })],
 		data: { page },
 		isInteractive: true,
 	};
@@ -153,6 +154,9 @@ const gridStyle = computed(() => {
 	.vc-next {
 		display: flex;
 		align-items: center;
+		/* Reset browser button styles so apps without a CSS reset match the theme */
+		font: inherit;
+		background-color: transparent;
 		border: 0;
 		border-radius: var(--vc-rounded);
 		pointer-events: auto;

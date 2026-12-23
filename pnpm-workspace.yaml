@@ -1,5 +1,6 @@
 packages:
   - 'docs'
+  - 'demo'
 allowBuilds:
   esbuild: true
   vue-demi: true

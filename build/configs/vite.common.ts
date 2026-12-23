@@ -25,13 +25,12 @@ export const readDirRecursive = (path: string): string[] => {
 };
 
 const rollupOptions: RollupOptions = {
-  external: ['vue', '@popperjs/core'],
+  external: ['vue'],
   output: {
     // Provide global variables to use in the UMD build
     // for externalized deps
     globals: {
       vue: 'Vue',
-      '@popperjs/core': 'PopperCore',
     },
   },
 };

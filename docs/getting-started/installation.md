@@ -6,7 +6,7 @@ title: 'Installation'
 
 <BaseAlert title="Dependencies" hide-title>
 
-[Vue.js](https://vuejs.org) 3.2+, [Popper.js](https://popper.js.org/docs/v2/) 2.0+ are required.
+[Vue.js](https://vuejs.org) 3.2+ is required.
 </BaseAlert>
 
 ## Install Plugin
@@ -14,11 +14,11 @@ title: 'Installation'
 ::: code-group
 
 ```shell [npm]
-npm install v-calendar@next @popperjs/core
+npm install v-calendar@next
 ```
 
 ```shell [yarn]
-yarn add v-calendar@next @popperjs/core
+yarn add v-calendar@next
 ```
 
 :::

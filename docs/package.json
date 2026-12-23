@@ -12,7 +12,6 @@
     "deploy": "vitepress build && gh-pages -d .vitepress/dist --nojekyll"
   },
   "dependencies": {
-    "@popperjs/core": "^2.11.8",
     "es-toolkit": "^1.54.0",
     "short-uuid": "^7.0.1",
     "vue-screen-utils": "1.0.0-beta.13"

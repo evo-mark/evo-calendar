@@ -125,10 +125,13 @@
 * Declares `Calendar` events via `emits` (was misspelled as `emit`), so listeners are typed and no longer fall through as attributes
 * Fixes published type declarations containing unresolvable `@/` and CSS imports, and stops shipping test declarations
 * Fixes the initial focusable state of calendar days
-* Fixes the `DatePartsRuleFunction` and plugin defaults typings
+* Fixes the `DatePartsRuleFunction`, plugin defaults and attribute `dates` typings (`dates` accepts a single date, range or repeat object, as documented)
+* Fixes header and navigation buttons picking up browser default button styles in apps without a CSS reset (unreadable in dark mode)
 * Logs invalid date rule configs as warnings instead of errors
 
 ### Improvements
 
+* Replaces Popper.js with [Floating UI](https://floating-ui.com) for popover positioning. `@popperjs/core` is no longer a peer dependency and can be uninstalled; Floating UI is bundled, including in the IIFE build
+* Popover options accept Floating UI `middleware`. The undocumented Popper `modifiers` option is no longer supported and logs a warning
 * Adds `nav-popover-placement` prop to position the navigation popover
 * Adds `aria-label`s to the previous/next arrows, configurable via the `ariaLabels` default

@@ -1,0 +1,124 @@
+:root {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: #1f2937;
+  background: #f3f4f6;
+}
+:root.dark {
+  color: #e5e7eb;
+  background: #111827;
+}
+body {
+  margin: 0;
+}
+.page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px;
+}
+.page-header h1 {
+  margin: 0 0 4px;
+  font-size: 1.75rem;
+}
+.page-header p {
+  margin: 0;
+  opacity: 0.7;
+}
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  margin: 20px 0 8px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+}
+:root.dark .toolbar,
+:root.dark .demo-card {
+  background: #1f2937;
+}
+.toolbar label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 0.875rem;
+}
+select,
+input[type='text'] {
+  font: inherit;
+  padding: 4px 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+}
+:root.dark select option {
+  background: #1f2937;
+}
+h2 {
+  margin: 32px 0 12px;
+  font-size: 1.25rem;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+.grid .wide {
+  grid-column: 1 / -1;
+}
+.demo-card {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+}
+.demo-card h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+.demo-card .description {
+  margin: 4px 0 0;
+  font-size: 0.8125rem;
+  opacity: 0.7;
+}
+.demo-body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  align-items: flex-start;
+  margin-top: 12px;
+}
+.demo-value {
+  margin-top: 12px;
+  font-family: ui-monospace, monospace;
+  font-size: 0.75rem;
+  opacity: 0.8;
+  overflow-wrap: anywhere;
+}
+.inputs {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.inputs input {
+  width: 8rem;
+}
+.day-with-emoji {
+  position: relative;
+}
+.day-emoji {
+  position: absolute;
+  top: -8px;
+  right: -3px;
+  font-size: 0.6rem;
+  line-height: 1;
+  pointer-events: none;
+}

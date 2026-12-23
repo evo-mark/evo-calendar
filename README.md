@@ -18,20 +18,20 @@
 
 A calendar and date picker plugin for [Vue.js](https://vuejs.org).
 
-[Vue.js](https://vuejs.org) 3.2+, [Popper.js](https://popper.js.org/docs/v2/) 2.0+ are required.
+[Vue.js](https://vuejs.org) 3.2+ is required.
 
 ## Install Plugin
 
 ### NPM
 
 ```shell
-npm install @evomark/evo-calendar @popperjs/core
+npm install @evomark/evo-calendar
 ```
 
 ### Yarn
 
 ```shell
-yarn add @evomark/evo-calendar @popperjs/core
+yarn add @evomark/evo-calendar
 ```
 
 ## Use Plugin

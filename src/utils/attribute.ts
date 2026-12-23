@@ -1,4 +1,4 @@
-import type { Placement } from '@popperjs/core';
+import type { Placement } from '@floating-ui/dom';
 import { addDays } from './date/helpers';
 import { DateRange, type DateRangeSource } from './date/range';
 import { Bar, BarConfig, Content, ContentConfig, Dot, DotConfig, Highlight, HighlightConfig, Profile } from './glyph';
@@ -28,7 +28,7 @@ export type AttributeConfig = Partial<{
 	bar: BarConfig;
 	popover: PopoverConfig;
 	event: EventConfig;
-	dates: DateRangeSource[];
+	dates: DateRangeSource | DateRangeSource[];
 	customData: any;
 	order: number;
 	pinPage: boolean;

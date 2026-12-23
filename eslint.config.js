@@ -11,6 +11,9 @@ export default [
   {
     ignores: [
       "dist/",
+      "demo/dist/",
+      "docs/.vitepress/dist/",
+      "docs/.vitepress/cache/",
       "tests/*",
       "node_modules/",
       "src/shims-tsx.d.ts",

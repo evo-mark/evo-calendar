@@ -20,7 +20,7 @@ title: 'API'
 | **transparent** | boolean | false |
 | **first-day-of-week** | 1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 7 | 1 |
 | **nav-visibility** | "click" \| "hover" \| "hover-focus" \| "focus" | "click" |
-| **nav-popover-placement** | [Popper placement](https://popper.js.org/docs/v2/constructors/#placement) | Based on `title-position` ("bottom", "bottom-start" or "bottom-end") |
+| **nav-popover-placement** | [Floating UI placement](https://floating-ui.com/docs/computePosition#placement) | Based on `title-position` ("bottom", "bottom-start" or "bottom-end") |
 | **title-position** | "center" \| "left" \| "right" | "center" |
 | **transition** | "none" \| "fade" \| "slide-v" \| "slide-h" | "slide-h" |
 | **masks** | Record<string, string \| string[]> | [Default masks](#defaults) |

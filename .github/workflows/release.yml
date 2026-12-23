@@ -1,0 +1,94 @@
+name: Release
+
+# Releases happen when a push to main contains #patch, #minor or #major in a commit message
+# (any commit since the last release tag). Pushes without one of those do nothing.
+on:
+  push:
+    branches:
+      - main
+
+# Never run two releases at once
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write # push the release tag and create the GitHub release
+  id-token: write # npm trusted publishing (OIDC)
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # full history and tags, needed to find the last release and scan commits
+
+      # Work out the next version without tagging yet, so a failed publish never leaves a tag behind
+      - name: Determine version bump
+        id: bump
+        uses: anothrNick/github-tag-action@1.75.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DEFAULT_BUMP: none # only release when #patch, #minor or #major is present
+          TAG_PREFIX: v
+          RELEASE_BRANCHES: main
+          DRY_RUN: true
+          VERBOSE: false
+
+      - name: Report
+        run: |
+          if [ "${{ steps.bump.outputs.part }}" = "major" ] || [ "${{ steps.bump.outputs.part }}" = "minor" ] || [ "${{ steps.bump.outputs.part }}" = "patch" ]; then
+            echo "Releasing ${{ steps.bump.outputs.new_tag }} (${{ steps.bump.outputs.part }} bump from ${{ steps.bump.outputs.old_tag }})" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No #patch, #minor or #major found since ${{ steps.bump.outputs.tag }}; nothing to release." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Setup pnpm
+        if: contains(fromJSON('["major","minor","patch"]'), steps.bump.outputs.part)
+        uses: pnpm/action-setup@v6 # version comes from "packageManager" in package.json
+
+      - name: Setup Node
+        if: contains(fromJSON('["major","minor","patch"]'), steps.bump.outputs.part)
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        if: contains(fromJSON('["major","minor","patch"]'), steps.bump.outputs.part)
+        run: pnpm install --frozen-lockfile
+
+      - name: Test
+        if: contains(fromJSON('["major","minor","patch"]'), steps.bump.outputs.part)
+        run: pnpm vitest run
+
+      - name: Set package version
+        if: contains(fromJSON('["major","minor","patch"]'), steps.bump.outputs.part)
+        env:
+          NEW_TAG: ${{ steps.bump.outputs.new_tag }}
+        run: npm version "${NEW_TAG#v}" --no-git-tag-version
+
+      # Trusted publishing needs npm 11.5.1 or newer; provenance is attached automatically.
+      # prepublishOnly builds the package.
+      - name: Publish to npm
+        if: contains(fromJSON('["major","minor","patch"]'), steps.bump.outputs.part)
+        run: |
+          npm install -g npm@latest
+          npm publish
+
+      - name: Push release tag
+        if: contains(fromJSON('["major","minor","patch"]'), steps.bump.outputs.part)
+        env:
+          NEW_TAG: ${{ steps.bump.outputs.new_tag }}
+        run: |
+          git tag "$NEW_TAG" "$GITHUB_SHA"
+          git push origin "$NEW_TAG"
+
+      - name: Create GitHub release
+        if: contains(fromJSON('["major","minor","patch"]'), steps.bump.outputs.part)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NEW_TAG: ${{ steps.bump.outputs.new_tag }}
+        run: gh release create "$NEW_TAG" --verify-tag --generate-notes --title "$NEW_TAG"

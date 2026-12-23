@@ -28,16 +28,23 @@
 </template>
 
 <script lang="ts">
-import {
-	type Instance,
-	type OptionsGeneric,
-	type State as PopperState,
-	type PositioningStrategy,
-	createPopper,
-} from '@popperjs/core';
+import { type Middleware, type Placement, autoUpdate, computePosition, flip, limitShift, shift } from '@floating-ui/dom';
 import { computed, defineComponent, nextTick, onMounted, onUnmounted, reactive, ref, toRefs, watch } from 'vue';
 import { elementContains, off, omit, on, resolveEl } from '../../utils/helpers';
 import type { PopoverEvent, PopoverOptions, PopoverState } from '../../utils/popovers';
+
+let modifiersWarned = false;
+function warnModifiersRemoved() {
+	if (modifiersWarned) return;
+	modifiersWarned = true;
+	console.warn('[evo-calendar] Popover `modifiers` (Popper.js) are no longer supported and will be ignored. Use `middleware` (Floating UI) instead.');
+}
+
+// Snap to the device pixel grid so translated content stays crisp
+function roundByDPR(value: number) {
+	const dpr = window.devicePixelRatio || 1;
+	return Math.round(value * dpr) / dpr;
+}
 
 export default defineComponent({
 	inheritAttrs: false,
@@ -51,8 +58,9 @@ export default defineComponent({
 	setup(props, { emit }) {
 		let timeout: number | undefined = undefined;
 		const popoverRef = ref<HTMLElement>();
-		let resizeObserver: ResizeObserver | null = null;
-		let popper: Instance | null = null;
+		// The element the popover is currently anchored to, and the autoUpdate cleanup for it
+		let referenceEl: Element | null = null;
+		let stopAutoUpdate: (() => void) | null = null;
 
 		const state: PopoverState = reactive({
 			isVisible: false,
@@ -62,7 +70,7 @@ export default defineComponent({
 			placement: 'bottom',
 			direction: '',
 			positionFixed: false,
-			modifiers: [],
+			middleware: [],
 			isInteractive: true,
 			visibility: 'click',
 			isHovered: false,
@@ -71,54 +79,51 @@ export default defineComponent({
 			force: false,
 		});
 
+		// Placement after flip/shift, which may differ from the requested `state.placement`
+		const resolvedPlacement = ref<Placement>(state.placement);
+
 		function updateDirection(placement?: string) {
 			if (placement) state.direction = placement.split('-')[0];
 		}
 
-		function onPopperUpdate({ placement, options }: Partial<PopperState>) {
-			updateDirection(placement || options?.placement);
-		}
-
-		const popperOptions = computed<Partial<OptionsGeneric<any>>>(() => {
-			return {
-				placement: state.placement,
-				strategy: (state.positionFixed ? 'fixed' : 'absolute') as PositioningStrategy,
-				boundary: '',
-				modifiers: [
-					{
-						name: 'onUpdate',
-						enabled: true,
-						phase: 'afterWrite',
-						fn: onPopperUpdate,
-					},
-					...(state.modifiers || []),
-				],
-				onFirstUpdate: onPopperUpdate,
-			};
-			// if (props.boundarySelector) {
-			//   const boundary = document.querySelector(props.boundarySelector);
-			//   modifiers.push({
-			//     name: 'boundary',
-			//     enabled: true,
-			//     phase: 'main',
-			//     requiresIfExists: ['offset'],
-			//     fn({ state }) {
-			//       console.log(
-			//         detectOverflow(state, {
-			//           boundary,
-			//           altBoundary: true,
-			//         }),
-			//       );
-			//     },
-			//   });
-			// }
+		// Mirrors Popper's defaults (flip, then preventOverflow => shift). Order matters in Floating UI.
+		const middleware = computed<Middleware[]>(() => {
+			const custom = (state.middleware ?? []).filter(Boolean);
+			const find = (name: string) => custom.find((m) => m.name === name);
+			return [
+				...custom.filter((m) => m.name !== 'flip' && m.name !== 'shift'),
+				find('flip') ?? flip(),
+				find('shift') ?? shift({ limiter: limitShift() }),
+			];
 		});
+
+		async function updatePosition() {
+			const el = referenceEl;
+			const floating = popoverRef.value;
+			if (!el || !floating) return;
+			const strategy = state.positionFixed ? 'fixed' : 'absolute';
+			const { x, y, placement } = await computePosition(el, floating, {
+				placement: state.placement,
+				strategy,
+				middleware: middleware.value,
+			});
+			// Bail if the popover moved to another target or closed while computing
+			if (el !== referenceEl || floating !== popoverRef.value) return;
+			Object.assign(floating.style, {
+				position: strategy,
+				top: '0',
+				left: '0',
+				transform: `translate(${roundByDPR(x)}px, ${roundByDPR(y)}px)`,
+			});
+			resolvedPlacement.value = placement;
+			updateDirection(placement);
+		}
 
 		const alignment = computed(() => {
 			const isLeftRight = state.direction === 'left' || state.direction === 'right';
 			let alignment = '';
-			if (state.placement) {
-				const parts = state.placement.split('-');
+			if (resolvedPlacement.value) {
+				const parts = resolvedPlacement.value.split('-');
 				if (parts.length > 1) alignment = parts[1];
 			}
 			if (['start', 'top', 'left'].includes(alignment)) {
@@ -130,30 +135,30 @@ export default defineComponent({
 			return isLeftRight ? 'middle' : 'center';
 		});
 
-		function destroyPopper() {
-			if (popper) {
-				popper.destroy();
-				popper = null;
-			}
+		function destroyFloating() {
+			stopAutoUpdate?.();
+			stopAutoUpdate = null;
+			referenceEl = null;
 		}
 
-		function setupPopper() {
+		function setupFloating() {
 			nextTick(() => {
-				const el = resolveEl(state.target);
+				const el = resolveEl(state.target) as Element | null;
 				if (!el || !popoverRef.value) return;
-				if (popper && popper.state.elements.reference !== el) {
-					destroyPopper();
-				}
-				if (!popper) {
-					popper = createPopper(el as Element, popoverRef.value, popperOptions.value);
+				if (referenceEl && referenceEl !== el) destroyFloating();
+				if (!stopAutoUpdate) {
+					referenceEl = el;
+					// Repositions on scroll, resize and layout shifts; runs updatePosition immediately
+					stopAutoUpdate = autoUpdate(el, popoverRef.value, updatePosition);
 				} else {
-					popper.update();
+					updatePosition();
 				}
 			});
 		}
 
-		function updateState(newState: Partial<PopoverState>) {
-			Object.assign(state, omit(newState, 'force'));
+		function updateState(newState: Partial<PopoverState & PopoverOptions>) {
+			if (newState.modifiers != null) warnModifiersRemoved();
+			Object.assign(state, omit(newState, 'force', 'modifiers'));
 		}
 
 		function setTimer(delay: number, fn: () => void) {
@@ -166,9 +171,8 @@ export default defineComponent({
 		}
 
 		function isCurrentTarget(target: unknown) {
-			if (!target || !popper) return false;
-			const el = resolveEl(target);
-			return el === popper.state.elements.reference;
+			if (!target || !referenceEl) return false;
+			return resolveEl(target) === referenceEl;
 		}
 
 		async function show(opts: Partial<PopoverOptions> = {}) {
@@ -183,12 +187,12 @@ export default defineComponent({
 					...opts,
 					isVisible: true,
 				});
-				setupPopper();
+				setupFloating();
 			});
 		}
 
 		function hide(opts: Partial<PopoverOptions> = {}) {
-			if (!popper) return;
+			if (!referenceEl) return;
 			if (opts.target && !isCurrentTarget(opts.target)) return;
 
 			if (state.force) return;
@@ -210,14 +214,10 @@ export default defineComponent({
 		}
 
 		function onDocumentClick(e: CustomEvent) {
-			if (!popper) return;
-			const popperRef = popper.state.elements.reference;
-			if (!popoverRef.value || !popperRef) {
-				return;
-			}
+			if (!referenceEl || !popoverRef.value) return;
 			// Don't hide if target element is contained within popover ref or content
 			const target = e.target as Node;
-			if (elementContains(popoverRef.value, target) || elementContains(popperRef as Node, target)) {
+			if (elementContains(popoverRef.value, target) || elementContains(referenceEl, target)) {
 				return;
 			}
 			// Hide the popover
@@ -276,7 +276,7 @@ export default defineComponent({
 
 		function afterLeave(el: Element) {
 			state.force = false;
-			destroyPopper();
+			destroyFloating();
 			emit('after-hide', el);
 		}
 
@@ -293,12 +293,11 @@ export default defineComponent({
 
 		function onMouseLeave() {
 			state.isHovered = false;
-			if (!popper) return;
-			const popperRef = popper.state.elements.reference;
+			if (!referenceEl) return;
 			if (
 				state.autoHide &&
 				!state.isFocused &&
-				(!popperRef || popperRef !== document.activeElement) &&
+				referenceEl !== document.activeElement &&
 				['hover', 'hover-focus'].includes(state.visibility)
 			) {
 				hide();
@@ -322,36 +321,21 @@ export default defineComponent({
 			}
 		}
 
-		function cleanupRO() {
-			if (resizeObserver != null) {
-				resizeObserver.disconnect();
-				resizeObserver = null;
-			}
-		}
-
 		watch(
-			() => popoverRef.value,
-			val => {
-				cleanupRO();
-				if (!val) return;
-				resizeObserver = new ResizeObserver(() => {
-					if (popper) popper.update();
-				});
-				resizeObserver.observe(val);
+			() => state.placement,
+			(placement) => {
+				resolvedPlacement.value = placement;
+				updateDirection(placement);
 			},
+			{ immediate: true },
 		);
-
-		watch(() => state.placement, updateDirection, {
-			immediate: true,
-		});
 
 		onMounted(() => {
 			addEvents();
 		});
 
 		onUnmounted(() => {
-			destroyPopper();
-			cleanupRO();
+			destroyFloating();
 			removeEvents();
 		});
 
@@ -360,7 +344,7 @@ export default defineComponent({
 			popoverRef,
 			alignment,
 			hide,
-			setupPopper,
+			setupFloating,
 			beforeEnter,
 			afterEnter,
 			beforeLeave,
@@ -383,6 +367,8 @@ export default defineComponent({
 	--popover-caret-vertical-offset: 8px;
 
 	position: absolute;
+	top: 0;
+	left: 0;
 	display: block;
 	outline: none;
 	z-index: 10;
