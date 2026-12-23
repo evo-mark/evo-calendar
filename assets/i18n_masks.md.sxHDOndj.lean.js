@@ -1,0 +1,1 @@
+import{ct as e,n as t,ut as n,wt as r}from"./chunks/framework.ClVRpw5k.js";var i=JSON.parse(`{"title":"Masks","description":"","frontmatter":{},"headers":[],"relativePath":"i18n/masks.md","filePath":"i18n/masks.md"}`),a=t({name:`i18n/masks.md`},[[`render`,function(t,i,a,o,s,c){return r(),e(`div`,null,[...i[0]||=[n("",11)]])}]]);export{i as __pageData,a as default};
