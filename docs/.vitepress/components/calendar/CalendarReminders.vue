@@ -20,14 +20,14 @@
         <li v-for="cell in cells">
           <div class="flex items-center space-x-4">
             <!--Icon-->
-            <div class="flex-grow-0 flex-shrink-0">
+            <div class="grow-0 shrink-0">
               <div
                 :class="`flex justify-center items-center w-10 h-10 rounded-lg ${cell.data.customData.iconClass}`"
               >
                 <component :is="cell.data.customData.icon" />
               </div>
             </div>
-            <div class="flex-grow flex justify-between items-center">
+            <div class="grow flex justify-between items-center">
               <div>
                 <p class="font-medium">
                   {{ cell.data.customData.summary }}

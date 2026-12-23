@@ -48,7 +48,7 @@
 
 <script>
 import { computed } from 'vue';
-import capitalize from 'lodash/capitalize';
+import { capitalize } from 'es-toolkit';
 
 export default {
   inheritAttrs: false,

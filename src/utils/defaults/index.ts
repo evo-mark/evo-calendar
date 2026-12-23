@@ -19,6 +19,11 @@ interface DatePickerDefaults {
 	popover?: DatePickerPopoverDefaults;
 }
 
+export interface AriaLabelDefaults {
+	previous?: string;
+	next?: string;
+}
+
 export interface Defaults {
 	componentPrefix?: string;
 	color?: string;
@@ -30,6 +35,7 @@ export interface Defaults {
 	masks?: object;
 	locales?: any;
 	datePicker?: DatePickerDefaults;
+	ariaLabels?: AriaLabelDefaults;
 }
 
 const defaultConfig: Defaults = {
@@ -50,6 +56,10 @@ const defaultConfig: Defaults = {
 			placement: 'bottom-start',
 			isInteractive: true,
 		},
+	},
+	ariaLabels: {
+		previous: 'Previous',
+		next: 'Next',
 	},
 };
 

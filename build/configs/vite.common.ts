@@ -37,7 +37,8 @@ const rollupOptions: RollupOptions = {
 };
 
 const rollupMjsBuildOptions: RollupOptions = {
-  input: path.resolve(process.cwd(), 'src/index.ts'),
+  // Named so the output stays dist/mjs/index.mjs
+  input: { index: path.resolve(process.cwd(), 'src/entry.ts') },
   output: {
     dir: 'dist/mjs',
     format: 'esm',
@@ -60,7 +61,7 @@ export function createViteConfig(format: BuildFormat): InlineConfig {
       cssCodeSplit: !isEsm,
       sourcemap: true,
       lib: {
-        entry: path.resolve(process.cwd(), 'src/index.ts'),
+        entry: { index: path.resolve(process.cwd(), 'src/entry.ts') },
         fileName: () => 'index.js',
         formats: [isNode ? 'es' : format],
         // Only for iife/umd

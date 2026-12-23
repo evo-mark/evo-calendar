@@ -1,7 +1,7 @@
 <template>
   <div class="w-full max-w-sm">
     <form
-      class="bg-white dark:bg-gray-900 shadow-md rounded px-8 pt-6 pb-8"
+      class="bg-white dark:bg-gray-900 shadow-md rounded-sm px-8 pt-6 pb-8"
       @submit.prevent
     >
       <label
@@ -14,7 +14,7 @@
           <template #default="{ inputValue, inputEvents }">
             <input
               id="date"
-              class="px-2 py-1 bg-white border border-gray-300 rounded-l focus:outline-none focus:border focus:ring-2 dark:bg-gray-700 dark:border-gray-500"
+              class="px-2 py-1 bg-white border border-gray-300 rounded-l-sm focus:outline-hidden focus:border focus:ring-2 dark:bg-gray-700 dark:border-gray-500"
               :class="{ 'border-red-600 dark:border-red-400': errorMessage }"
               :value="inputValue"
               v-on="inputEvents"
@@ -23,7 +23,7 @@
         </VDatePicker>
         <button
           type="button"
-          class="text-white font-bold py-2 px-4 rounded-r user-select-none focus:outline-none"
+          class="text-white font-bold py-2 px-4 rounded-r-sm user-select-none focus:outline-hidden"
           :class="date ? 'bg-red-500' : 'bg-red-300'"
           :disabled="!date"
           @click="date = null"

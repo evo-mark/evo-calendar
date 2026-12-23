@@ -597,7 +597,8 @@ export function createDatePicker(props: DatePickerProps, { emit, slots }: SetupC
 		const opts: Partial<UpdateOptions> = {
 			patch: 'date',
 			formatInput: true,
-			hidePopover: true,
+			// Keep the popover open in date-time mode so the time can be set
+			hidePopover: !isDateTimeMode.value,
 		};
 		if (isRange.value) {
 			const dragging = !isDragging.value;

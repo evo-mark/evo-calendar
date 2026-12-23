@@ -31,7 +31,7 @@ import {
 	pageIsValid,
 	pageRangeToArray,
 } from '../utils/page';
-import { type PopoverVisibility, hidePopover } from '../utils/popovers';
+import { type PopoverPlacement, type PopoverVisibility, hidePopover } from '../utils/popovers';
 import { addHorizontalSwipeHandler } from '../utils/touch';
 import { handleWatcher, skipWatcher } from '../utils/watchers';
 import { propsDef as basePropsDef, useOrCreateBase } from './base';
@@ -93,6 +93,7 @@ export const propsDef = {
 		type: String as PropType<PopoverVisibility>,
 		default: () => getDefault('navVisibility') as PopoverVisibility,
 	},
+	navPopoverPlacement: String as PropType<PopoverPlacement>,
 	showWeeknumbers: [Boolean, String],
 	showIsoWeeknumbers: [Boolean, String],
 	expanded: Boolean,
@@ -164,6 +165,23 @@ export function createCalendar(props: CalendarProps, { slots, emit }: Pick<Setup
 	const maxPage = computed(() => props.maxPage || (maxDate.value ? getDateAddress(maxDate.value) : null));
 
 	const navVisibility = computed(() => props.navVisibility);
+
+	const navPopoverPlacement = computed<PopoverPlacement>(() => {
+		if (props.navPopoverPlacement) return props.navPopoverPlacement;
+		switch (props.titlePosition) {
+			case 'left':
+				return 'bottom-start';
+			case 'right':
+				return 'bottom-end';
+			default:
+				return 'bottom';
+		}
+	});
+
+	const ariaLabels = computed(() => ({
+		previous: getDefault('ariaLabels.previous') as string,
+		next: getDefault('ariaLabels.next') as string,
+	}));
 
 	const showWeeknumbers = computed(() => !!props.showWeeknumbers);
 
@@ -688,6 +706,8 @@ export function createCalendar(props: CalendarProps, { slots, emit }: Pick<Setup
 		isWeekly,
 		isDaily,
 		navVisibility,
+		navPopoverPlacement,
+		ariaLabels,
 		showWeeknumbers,
 		showIsoWeeknumbers,
 		getDateAddress,

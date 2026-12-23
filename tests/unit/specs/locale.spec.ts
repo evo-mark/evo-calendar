@@ -1,7 +1,7 @@
 import { DateParts } from '@/utils/date/helpers';
 import locales from '@/utils/defaults/locales';
 import Locale, { LocaleConfig } from '@/utils/locale';
-import lodash from 'lodash';
+import { has, toPairs } from 'es-toolkit/compat';
 import { describe, expect, it } from 'vitest';
 import { DayData, data } from '../util/dayData';
 
@@ -23,7 +23,7 @@ function testLocaleKeys(locale: Locale) {
     'monthNames',
     'monthNamesShort',
   ];
-  expect(keys.every(k => lodash.has(locale, k))).toEqual(true);
+  expect(keys.every(k => has(locale, k))).toEqual(true);
 }
 
 describe('Locale', () => {
@@ -61,7 +61,7 @@ describe('Locale', () => {
     testLocaleKeys(new Locale(config));
   });
   it('should initialize with default configs', () => {
-    lodash.toPairs(locales).forEach(([id, config]) => {
+    toPairs(locales).forEach(([id, config]) => {
       const locale = new Locale(id);
       matchLocaleWithConfig(locale, config);
     });

@@ -4,6 +4,7 @@
 			v-if="show.prev"
 			type="button"
 			class="vc-arrow vc-prev vc-focus"
+			:aria-label="ariaLabels.previous"
 			:disabled="!canMovePrev"
 			@click="movePrev"
 			@keydown.space.enter="movePrev"
@@ -25,6 +26,7 @@
 			v-if="show.next"
 			type="button"
 			class="vc-arrow vc-next vc-focus"
+			:aria-label="ariaLabels.next"
 			:disabled="!canMoveNext"
 			@click="moveNext"
 			@keydown.space.enter="moveNext"
@@ -54,24 +56,23 @@ const props = defineProps<{
 	hideArrows?: boolean;
 }>();
 
-const { navPopoverId, navVisibility, canMovePrev, movePrev, canMoveNext, moveNext } = useCalendar();
+const {
+	navPopoverId,
+	navVisibility,
+	navPopoverPlacement,
+	ariaLabels,
+	canMovePrev,
+	movePrev,
+	canMoveNext,
+	moveNext,
+} = useCalendar();
 
-const navPlacement = computed(() => {
-	switch (props.page.titlePosition) {
-		case 'left':
-			return 'bottom-start';
-		case 'right':
-			return 'bottom-end';
-		default:
-			return 'bottom';
-	}
-});
 const navPopoverOptions = computed(() => {
 	const { page } = props;
 	return {
 		id: navPopoverId.value,
 		visibility: navVisibility.value,
-		placement: navPlacement.value,
+		placement: navPopoverPlacement.value,
 		modifiers: [{ name: 'flip', options: { fallbackPlacements: ['bottom'] } }],
 		data: { page },
 		isInteractive: true,

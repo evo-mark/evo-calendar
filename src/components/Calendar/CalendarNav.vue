@@ -7,6 +7,7 @@
 			<button
 				type="button"
 				class="vc-nav-arrow is-left vc-focus"
+				:aria-label="ariaLabels.previous"
 				:disabled="!prevItemsEnabled"
 				@click="movePrev"
 				@keydown="(e: KeyboardEvent) => onSpaceOrEnter(e, movePrev)"
@@ -28,6 +29,7 @@
 			<button
 				type="button"
 				class="vc-nav-arrow is-right vc-focus"
+				:aria-label="ariaLabels.next"
 				:disabled="!nextItemsEnabled"
 				@click="moveNext"
 				@keydown="(e: KeyboardEvent) => onSpaceOrEnter(e, moveNext)"
@@ -67,7 +69,7 @@ import CalendarSlot from './CalendarSlot.vue';
 
 export type IQuerySelector = Pick<HTMLElement, 'querySelector'>;
 
-const { masks, move } = useCalendar();
+const { masks, move, ariaLabels } = useCalendar();
 const { page, getMonthItems, getYearItems } = usePage();
 
 const monthMode = ref(true);

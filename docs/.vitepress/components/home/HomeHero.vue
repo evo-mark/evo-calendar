@@ -15,7 +15,7 @@
         class="flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-4 mt-10"
       >
         <a
-          href="/getting-started/installation"
+          :href="withBase('/getting-started/installation')"
           class="w-full sm:w-auto inline-flex justify-center items-center font-semibold space-x-2 text-sm px-4 py-2 rounded-lg text-accent-800 dark:text-white bg-accent-100 hover:bg-accent-200 dark:bg-accent-500 dark:hover:bg-accent-400"
           icon="IconArrowRight"
           accent
@@ -37,3 +37,7 @@
     </div>
   </div>
 </template>
+
+<script setup>
+import { withBase } from 'vitepress';
+</script>

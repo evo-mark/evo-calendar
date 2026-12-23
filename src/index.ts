@@ -1,6 +1,5 @@
 import type { App } from 'vue';
 import * as components from './components/index';
-import './styles/index.css';
 import { setVueInstance } from './utils/config/index';
 import { type Defaults, setupDefaults } from './utils/defaults';
 

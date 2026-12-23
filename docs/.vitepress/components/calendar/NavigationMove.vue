@@ -40,7 +40,7 @@
     <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0">
       <label for="position" class="inline-flex items-center font-semibold"
         >Position:
-        <div class="flex-grow relative">
+        <div class="grow relative">
           <BaseSelect
             id="position"
             v-model="position"
@@ -52,7 +52,7 @@
         for="transition"
         class="inline-flex items-center font-semibold mb-1 ml-0 sm:ml-4"
         >Transition:
-        <div class="flex-grow relative">
+        <div class="grow relative">
           <BaseSelect
             id="transition"
             v-model="transition"

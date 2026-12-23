@@ -3,7 +3,7 @@
     <template #default="{ inputValue, inputEvents }">
       <input
         :value="inputValue"
-        class="px-2 py-1 bg-white text-gray-800 rounded"
+        class="px-2 py-1 bg-white text-gray-800 rounded-sm"
         v-on="inputEvents"
       />
     </template>

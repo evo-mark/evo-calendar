@@ -1,6 +1,6 @@
 <template>
 	<div class="vc-grid-week-cells" :style="weekCellsStyle">
-		<template v-for="cell in cells" :key="cell.key">
+		<template v-for="cell in cells" :key="cell.data.key">
 			<CalendarWeekCell :cell="cell" :min-day-index="minDayIndex" :max-day-index="maxDayIndex" />
 		</template>
 	</div>

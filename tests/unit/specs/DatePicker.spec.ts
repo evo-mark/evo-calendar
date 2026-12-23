@@ -12,6 +12,14 @@ import {
   updateInputs,
 } from './utils';
 
+function countPopoverHides() {
+  const result = { count: 0, stop: () => {} };
+  const listener = () => result.count++;
+  document.addEventListener('hide-popover', listener);
+  result.stop = () => document.removeEventListener('hide-popover', listener);
+  return result;
+}
+
 describe('DatePicker', () => {
   describe(':props', async () => {
     testNavigationProps((ctx: any) => mountDp(ctx));
@@ -56,6 +64,25 @@ describe('DatePicker', () => {
       await dp.get('.vc-time-select-milliseconds').setValue('300');
       newDate.setMilliseconds(300);
       expectValueEmitted(dp, newDate);
+    });
+
+    it(':mode - day click hides the popover in date mode', async () => {
+      const hidden = countPopoverHides();
+      const date = new Date(2023, 0, 15);
+      const dp = mountDp({ props: { modelValue: null, mode: 'date', initialPage: { year: 2023, month: 1 } } });
+      await dp.get(getDayContentClass(dp.vm, date)).trigger('click');
+      expect(hidden.count).toBe(1);
+      hidden.stop();
+    });
+
+    it(':mode - day click keeps the popover open in dateTime mode', async () => {
+      const hidden = countPopoverHides();
+      const date = new Date(2023, 0, 15);
+      const dp = mountDp({ props: { modelValue: null, mode: 'dateTime', initialPage: { year: 2023, month: 1 } } });
+      await dp.get(getDayContentClass(dp.vm, date)).trigger('click');
+      expect(dp.emitted('update:modelValue')).toHaveLength(1);
+      expect(hidden.count).toBe(0);
+      hidden.stop();
     });
 
     it(':model-modifiers - emits correct updated value with number model modifier', async () => {

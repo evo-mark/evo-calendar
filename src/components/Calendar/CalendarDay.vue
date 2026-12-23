@@ -148,11 +148,11 @@ export default defineComponent({
 				'vc-day-content vc-focusable vc-focus vc-attr',
 				{ 'vc-disabled': day.value.isDisabled },
 				get(last(highlights.value), 'contentClass'),
-				get(last(content.value), 'class') || '',
+				...(content.value ?? []).map((c) => c.class),
 			];
 			const style = {
 				...get(last(highlights.value), 'contentStyle'),
-				...get(last(content.value), 'style'),
+				...Object.assign({}, ...(content.value ?? []).map((c) => c.style)),
 			};
 			return {
 				class: classes,

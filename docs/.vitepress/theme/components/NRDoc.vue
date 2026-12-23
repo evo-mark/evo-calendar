@@ -1,28 +1,24 @@
 <template>
   <div
     class="VPDoc"
-    :class="{ 'has-sidebar': hasSidebar, 'has-aside': hasAside }"
+    :class="{
+	'has-sidebar': hasSidebar,
+	'has-aside': hasAside
+}"
   >
+    <slot name="doc-top" />
     <div class="container">
-      <div v-if="hasAside" class="aside">
+      <div v-if="hasAside" class="aside" :class="{ 'left-aside': leftAside }">
         <div class="aside-curtain" />
         <div class="aside-container">
           <div class="aside-content">
             <VPDocAside>
               <template #aside-top><slot name="aside-top" /></template>
               <template #aside-bottom><slot name="aside-bottom" /></template>
-              <template #aside-outline-before
-                ><slot name="aside-outline-before"
-              /></template>
-              <template #aside-outline-after
-                ><slot name="aside-outline-after"
-              /></template>
-              <template #aside-ads-before
-                ><slot name="aside-ads-before"
-              /></template>
-              <template #aside-ads-after
-                ><slot name="aside-ads-after"
-              /></template>
+              <template #aside-outline-before><slot name="aside-outline-before" /></template>
+              <template #aside-outline-after><slot name="aside-outline-after" /></template>
+              <template #aside-ads-before><slot name="aside-ads-before" /></template>
+              <template #aside-ads-after><slot name="aside-ads-after" /></template>
             </VPDocAside>
           </div>
         </div>
@@ -32,137 +28,164 @@
         <div class="content-container">
           <slot name="doc-before" />
           <main class="main">
+            <!-- The one change from VPDoc: Tailwind prose (nr-doc) instead of vp-doc -->
             <Content :class="[pageName, 'nr-doc']" />
           </main>
-          <slot name="doc-footer-before" />
-          <VPDocFooter />
+          <VPDocFooter>
+            <template #doc-footer-before><slot name="doc-footer-before" /></template>
+          </VPDocFooter>
           <slot name="doc-after" />
         </div>
       </div>
     </div>
+    <slot name="doc-bottom" />
   </div>
 </template>
 
 <script setup lang="ts">
+/**
+ * Copy of VitePress's VPDoc.vue (2.0.0-alpha.21), swapped in via the alias in config.ts.
+ * Re-sync with node_modules/vitepress/dist/client/theme-default/components/VPDoc.vue when upgrading VitePress.
+ */
 import { useRoute } from 'vitepress';
-import { computed } from 'vue';
-import { useSidebar } from 'vitepress/dist/client/theme-default/composables/sidebar.js';
+import { useLayout } from 'vitepress/theme';
 import VPDocAside from 'vitepress/dist/client/theme-default/components/VPDocAside.vue';
 import VPDocFooter from 'vitepress/dist/client/theme-default/components/VPDocFooter.vue';
+import { computed } from 'vue';
+
 const route = useRoute();
-const { hasSidebar, hasAside } = useSidebar();
-const pageName = computed(() =>
-  route.path.replace(/[./]+/g, '_').replace(/_html$/, ''),
-);
+const { hasSidebar, hasAside, leftAside } = useLayout();
+const pageName = computed(() => route.path.replace(/[./]+/g, '_').replace(/_html$/, ''));
 </script>
 
 <style scoped>
 .VPDoc {
-  padding: 32px 24px 96px;
+  padding: 2rem 1.5rem 6rem;
   width: 100%;
 }
-@media (min-width: 768px) {
+
+@media (min-width: 48rem) {
   .VPDoc {
-    padding: 48px 32px 128px;
+    padding: 3rem 2rem 8rem;
   }
 }
-@media (min-width: 960px) {
+
+@media (min-width: 60rem) {
   .VPDoc {
-    padding: 32px 32px 0;
+    padding: 3rem 2rem 0;
   }
+
   .VPDoc:not(.has-sidebar) .container {
     display: flex;
     justify-content: center;
-    max-width: 992px;
+    max-width: 62rem;
   }
+
   .VPDoc:not(.has-sidebar) .content {
-    max-width: 752px;
+    max-width: 47rem;
   }
 }
-@media (min-width: 1280px) {
+
+@media (min-width: 80rem) {
   .VPDoc .container {
     display: flex;
     justify-content: center;
   }
+
   .VPDoc .aside {
     display: block;
   }
 }
-@media (min-width: 1440px) {
+
+@media (min-width: 90rem) {
   .VPDoc:not(.has-sidebar) .content {
-    max-width: 784px;
+    max-width: 49rem;
   }
+
   .VPDoc:not(.has-sidebar) .container {
-    max-width: 1104px;
+    max-width: 69rem;
   }
 }
+
 .container {
   margin: 0 auto;
   width: 100%;
 }
+
 .aside {
   position: relative;
   display: none;
   order: 2;
   flex-grow: 1;
-  padding-left: 32px;
+  padding-inline-start: 2rem;
   width: 100%;
-  max-width: 256px;
+  max-width: 16rem;
 }
+
+.left-aside {
+  order: 1;
+  padding-inline-start: unset;
+  padding-inline-end: 2rem;
+}
+
 .aside-container {
-  position: sticky;
+  position: fixed;
   top: 0;
-  margin-top: calc(
-    (var(--vp-nav-height) + var(--vp-layout-top-height, 0px)) * -1 - 32px
-  );
-  padding-top: calc(
-    var(--vp-nav-height) + var(--vp-layout-top-height, 0px) + 32px
-  );
+  padding-top: calc(var(--vp-nav-height) + var(--vp-layout-top-height, 0px) + var(--vp-doc-top-height, 0px) + 3rem);
+  width: 14rem;
   height: 100vh;
   overflow-x: hidden;
   overflow-y: auto;
+  overscroll-behavior: contain;
   scrollbar-width: none;
 }
+
 .aside-container::-webkit-scrollbar {
   display: none;
 }
+
 .aside-curtain {
   position: fixed;
   bottom: 0;
   z-index: 10;
-  width: 224px;
-  height: 32px;
+  width: 14rem;
+  height: 2rem;
   background: linear-gradient(transparent, var(--vp-c-bg) 70%);
+  pointer-events: none;
 }
+
 .aside-content {
   display: flex;
   flex-direction: column;
-  min-height: calc(
-    100vh - (var(--vp-nav-height) + var(--vp-layout-top-height, 0px) + 32px)
-  );
-  padding-bottom: 32px;
+  min-height: calc(100vh - (var(--vp-nav-height) + var(--vp-layout-top-height, 0px) + 3rem));
+  padding-bottom: 2rem;
 }
+
 .content {
   position: relative;
   margin: 0 auto;
   width: 100%;
 }
-@media (min-width: 960px) {
+
+@media (min-width: 60rem) {
   .content {
-    padding: 0 32px 128px;
+    padding: 0 2rem 8rem;
   }
 }
-@media (min-width: 1280px) {
+
+@media (min-width: 80rem) {
   .content {
     order: 1;
     margin: 0;
-    min-width: 640px;
+    min-width: 40rem;
   }
 }
+
 .content-container {
   margin: 0 auto;
 }
+
 .VPDoc.has-aside .content-container {
-  max-width: 688px;
+  max-width: 43rem;
 }
 </style>

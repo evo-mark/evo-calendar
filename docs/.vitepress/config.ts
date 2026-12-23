@@ -1,12 +1,15 @@
-import { version } from '../../package.json';
+import pkg from '../../package.json' with { type: 'json' };
 import { fileURLToPath, URL } from 'node:url';
 import path from 'path';
+import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vitepress';
+
+const vitepressDir = path.dirname(fileURLToPath(import.meta.url));
 
 function nav() {
   return [
     {
-      text: version,
+      text: pkg.version,
       items: [
         {
           text: 'Changelog',
@@ -147,9 +150,11 @@ function sidebar() {
 
 export default defineConfig({
   title: 'VCalendar',
+  // Served from https://evo-mark.github.io/evo-calendar/
+  base: '/evo-calendar/',
   description: 'An elegant calendar and datepicker plugin for Vuejs.',
   head: [
-    ['link', { rel: 'icon', href: '/favicon.png' }],
+    ['link', { rel: 'icon', href: '/evo-calendar/favicon.png' }],
     [
       'link',
       {
@@ -187,15 +192,20 @@ export default defineConfig({
     },
   },
   vite: {
+    plugins: [tailwindcss()],
+    css: {
+      // Inline config stops Vite picking up the library's root postcss.config.js
+      postcss: {},
+    },
     server: {
       port: 3000,
     },
     resolve: {
       alias: [
-        { find: '@', replacement: path.resolve(__dirname, './') },
+        { find: '@', replacement: path.resolve(vitepressDir, './') },
         {
           find: 'v-calendar',
-          replacement: path.resolve(__dirname, '../../src'),
+          replacement: path.resolve(vitepressDir, '../../src/entry.ts'),
         },
         {
           find: /^.*\/VPDoc\.vue$/,

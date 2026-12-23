@@ -1,20 +1,10 @@
-import { isDate as _isDate, some as _some, has, isFunction, isString } from 'lodash-es';
+import { isDate as _isDate, isFunction, isString } from 'es-toolkit';
+import { some as _some, has } from 'es-toolkit/compat';
 import type { ComponentPublicInstance } from 'vue';
 
 export { isFunction, isString };
-export {
-	isBoolean,
-	isNumber,
-	isUndefined,
-	get,
-	set,
-	mapValues,
-	defaults,
-	defaultsDeep,
-	map,
-	head,
-	last,
-} from 'lodash-es';
+export { isBoolean, isNumber, isUndefined, mapValues } from 'es-toolkit';
+export { get, set, defaults, defaultsDeep, map, head, last } from 'es-toolkit/compat';
 
 // Type checkers
 export const getType = (value: any) => Object.prototype.toString.call(value).slice(8, -1);
@@ -134,10 +124,9 @@ export function clamp(num: number, min: number, max: number) {
 
 export function hash(str: string): number {
 	let hashcode = 0;
-	let i = 0;
 	let chr;
 	if (str.length === 0) return hashcode;
-	for (i = 0; i < str.length; i++) {
+	for (let i = 0; i < str.length; i++) {
 		chr = str.charCodeAt(i);
 		hashcode = (hashcode << 5) - hashcode + chr;
 		hashcode |= 0; // Convert to 32bit integer

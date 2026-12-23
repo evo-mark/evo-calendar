@@ -1,1 +1,3 @@
-global.ResizeObserver = require('resize-observer-polyfill');
+import ResizeObserver from 'resize-observer-polyfill';
+
+globalThis.ResizeObserver = ResizeObserver;

@@ -4,6 +4,8 @@ import { elementContains, on, resolveEl } from './helpers';
 
 export type PopoverVisibility = 'click' | 'hover' | 'hover-focus' | 'focus';
 
+export type PopoverPlacement = Placement;
+
 export interface PopoverOptions {
 	id: PropertyKey;
 	visibility: PopoverVisibility;

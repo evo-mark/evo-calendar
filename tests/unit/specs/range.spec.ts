@@ -1,5 +1,5 @@
 import { DateParts, addDays } from '@/utils/date/helpers';
-import { DateRange, DateRangeContext } from '@/utils/date/range';
+import { DateRange, DateRangeContext, type DateRangeSource } from '@/utils/date/range';
 import Locale from '@/utils/locale';
 import { describe, expect, it } from 'vitest';
 import ranges from '../util/ranges.json';
@@ -100,7 +100,8 @@ describe('DateRangeContext', () => {
   const ctx = new DateRangeContext();
   ranges.forEach(({ summary, range, includes, excludes }, i) => {
     it(`should render ${summary}`, () => {
-      ctx.render({ key: i }, locale.range(range), days);
+      // JSON widens literal types such as repeat.every to string
+      ctx.render({ key: i }, locale.range(range as DateRangeSource), days);
       includes.forEach(strDate => {
         const day = locale.getDateParts(new Date(strDate));
         expect(ctx.cellExists(i, day.dayIndex)).toEqual(true);

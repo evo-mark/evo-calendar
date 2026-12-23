@@ -322,7 +322,7 @@ You may choose to not bind popover behavior to the `inputEvents`, or you may not
         <input
           :value="inputValue"
           v-on="inputEvents"
-          class="flex-grow px-2 py-1 bg-white dark:bg-gray-700"
+          class="grow px-2 py-1 bg-white dark:bg-gray-700"
         />
       </div>
     </template>

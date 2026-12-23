@@ -6,7 +6,7 @@ const formats: BuildFormat[] = ['es', 'mjs', 'cjs', 'iife'];
 
 async function executeBuild() {
   // Build types
-  execSync('vue-tsc --declaration --emitDeclarationOnly --outDir dist/types', {
+  execSync('vue-tsc -p tsconfig.build.json --declaration --emitDeclarationOnly --outDir dist/types', {
     stdio: 'inherit',
   });
 

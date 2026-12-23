@@ -54,7 +54,7 @@ export function createTimePicker(props: TimePickerProps) {
 
 	function updateParts(newParts: Partial<DateParts>) {
 		newParts = Object.assign(parts.value, newParts);
-		let newValue = null;
+		let newValue;
 		if (isRange.value) {
 			const start = isStart.value ? newParts : dateParts.value[0];
 			const end = isStart.value ? dateParts.value[1] : newParts;

@@ -1,6 +1,6 @@
 import DefaultTheme from 'vitepress/theme';
 import { ComponentOptions } from 'vue';
-import VCalendar from 'v-calendar';
+import { EvoCalendar, EvoDatePicker, InstallEvoCalendar } from 'v-calendar';
 import './styles/index.css';
 
 // Autoregister components
@@ -20,9 +20,12 @@ for (const path in modules) {
 export default {
   extends: DefaultTheme,
   enhanceApp({ app }) {
-    app.use(VCalendar, {
+    app.use(InstallEvoCalendar, {
       isDark: {},
     });
+    // The docs still use the pre-rename component names
+    app.component('VCalendar', EvoCalendar);
+    app.component('VDatePicker', EvoDatePicker);
     components.forEach(component => {
       app.component(component.name, component);
     });

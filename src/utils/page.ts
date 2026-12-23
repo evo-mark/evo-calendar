@@ -242,7 +242,7 @@ function getDays(
 				isFirstDay,
 				isLastDay,
 				isDisabled: !thisMonth,
-				isFocusable: !thisMonth,
+				isFocusable: thisMonth,
 				isFocused: false,
 				inMonth: thisMonth,
 				inPrevMonth: prevMonth,

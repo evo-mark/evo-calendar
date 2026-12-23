@@ -1,5 +1,5 @@
 <template>
-  <a v-if="url" :href="url" :class="elClass">
+  <a v-if="url" :href="withBase(url)" :class="elClass">
     <slot />
   </a>
   <button v-else :class="elClass">
@@ -8,6 +8,7 @@
 </template>
 
 <script setup>
+import { withBase } from 'vitepress';
 import { computed } from 'vue';
 const props = defineProps({
   light: Boolean,

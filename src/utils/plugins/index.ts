@@ -2,7 +2,7 @@ import type { App as Application, Component } from 'vue';
 import type { Defaults } from '../defaults';
 import { get } from '../helpers';
 
-export const registerComponent = (instance: Application, component: Component, defaults: Defaults = {}) => {
+export const registerComponent = (instance: Application, component: Component, defaults: Partial<Defaults> = {}) => {
 	if (component) {
 		const prefix = get(defaults, 'componentPrefix', '');
 		instance.component(`${prefix}${component.name}`, component);

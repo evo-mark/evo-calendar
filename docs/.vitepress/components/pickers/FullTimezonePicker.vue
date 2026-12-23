@@ -7,7 +7,7 @@
     </div>
     <input
       v-model="timezoneIndex"
-      class="w-full focus:outline-none"
+      class="w-full focus:outline-hidden"
       type="range"
       min="0"
       :max="timeZones.length - 1"

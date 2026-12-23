@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    // Keep the dist/types/src/... layout that package.json "types" points to
+    "rootDir": ".",
+    "types": ["resize-observer-browser", "vite/client"]
+  },
+  "include": ["src/**/*.ts", "src/**/*.vue"],
+  "exclude": ["src/entry.ts"]
+}

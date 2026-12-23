@@ -5,10 +5,10 @@
   >
     <component
       :is="theme.icon"
-      class="flex-shrink-0 w-5 h-5"
+      class="shrink-0 w-5 h-5"
       :class="theme.iconClass"
     />
-    <div class="flex-grow flex flex-col space-y-2">
+    <div class="grow flex flex-col space-y-2">
       <div
         v-if="!hideTitle"
         class="font-display font-bold"

@@ -24,7 +24,7 @@
 
 <script setup>
 import { ref, computed } from 'vue';
-import short from 'short-uuid';
+import { generate } from 'short-uuid';
 
 const props = defineProps({
   options: { type: Array, default: () => [] },
@@ -34,7 +34,7 @@ const props = defineProps({
   },
 });
 const emit = defineEmits(['update:modelValue']);
-const sid = ref(short.generate());
+const sid = ref(generate());
 const opts = computed(() =>
   props.options.map(opt => ({
     ...opt,

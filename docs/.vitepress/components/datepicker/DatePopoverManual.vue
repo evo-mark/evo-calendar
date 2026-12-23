@@ -12,7 +12,7 @@
         </button>
         <input
           :value="inputValue"
-          class="flex-grow px-2 py-1 bg-white dark:bg-gray-700"
+          class="grow px-2 py-1 bg-white dark:bg-gray-700"
           v-on="inputEvents"
         />
       </div>

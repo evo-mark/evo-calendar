@@ -115,3 +115,20 @@
 ## Improvements
 
 * Updates `date-fns-tz` to 2.0
+## Unreleased
+
+### Bug Fixes
+
+* Fixes repeating multi-day date ranges rendering one day short
+* Fixes `dateTime` date picker closing on day click before the time can be set
+* Applies the classes (and merged styles) of every `content` attribute on a day, not just the last one
+* Declares `Calendar` events via `emits` (was misspelled as `emit`), so listeners are typed and no longer fall through as attributes
+* Fixes published type declarations containing unresolvable `@/` and CSS imports, and stops shipping test declarations
+* Fixes the initial focusable state of calendar days
+* Fixes the `DatePartsRuleFunction` and plugin defaults typings
+* Logs invalid date rule configs as warnings instead of errors
+
+### Improvements
+
+* Adds `nav-popover-placement` prop to position the navigation popover
+* Adds `aria-label`s to the previous/next arrows, configurable via the `ariaLabels` default

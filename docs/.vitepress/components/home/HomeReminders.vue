@@ -14,10 +14,10 @@
       </div>
       <CalendarReminders />
     </div>
-    <div class="hidden lg:flex flex-grow">
+    <div class="hidden lg:flex grow">
       <div class="w-full h-full relative overflow-hidden">
         <div class="absolute inset-0 w-96">
-          <div class="flex flex-col flex-grow pl-6 pt-6 space-y-4">
+          <div class="flex flex-col grow pl-6 pt-6 space-y-4">
             <div
               class="w-full bg-gray-200 dark:bg-gray-700 h-20 rounded-l-xl"
             ></div>

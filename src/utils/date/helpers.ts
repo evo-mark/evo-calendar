@@ -1,11 +1,6 @@
 import { pad, isNumber, isString, isDate, isArray, arrayHasItems, isFunction, isObject } from '../helpers';
 import { toDate } from 'date-fns-tz';
-import getWeeksInMonth from 'date-fns/getWeeksInMonth';
-import getWeek from 'date-fns/getWeek';
-import getISOWeek from 'date-fns/getISOWeek';
-import addDays from 'date-fns/addDays';
-import addMonths from 'date-fns/addMonths';
-import addYears from 'date-fns/addYears';
+import { addDays, addMonths, addYears, getISOWeek, getWeek, getWeeksInMonth } from 'date-fns';
 import { type LocaleConfig, default as Locale } from '../locale';
 
 export { addDays, addMonths, addYears };
@@ -124,7 +119,7 @@ interface NumberRuleConfig {
 	interval?: number;
 }
 
-type DatePartsRuleFunction = (part: number, parts: TimeParts) => boolean;
+type DatePartsRuleFunction = (part: number, parts: DateParts) => boolean;
 
 type DatePartsRule = number | Array<number> | NumberRuleConfig | DatePartsRuleFunction;
 

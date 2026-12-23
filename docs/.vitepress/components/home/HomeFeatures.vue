@@ -30,7 +30,7 @@
           <BaseTab
             v-for="{ title, summary } in calendarTabs"
             :key="title"
-            class="focus:outline-none focus:ring ring-white/10 rounded-full lg:rounded-none lg:rounded-l-xl"
+            class="focus:outline-hidden focus:ring-3 ring-white/10 rounded-full lg:rounded-none lg:rounded-l-xl"
           >
             <template #default="{ selected }">
               <HomeTab :title="title" :summary="summary" :selected="selected" />
