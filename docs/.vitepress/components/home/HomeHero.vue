@@ -4,7 +4,7 @@
       <h1 class="text-5xl font-medium mt-6 font-display">
         <span
           class="text-transparent bg-gradient-to-r from-indigo-600 dark:from-indigo-300 to-cyan-500 dark:to-cyan-300 bg-clip-text"
-          >VCalendar</span
+          >EvoCalendar</span
         >
       </h1>
       <p class="font-medium font-display text-gray-400 mt-4">
@@ -26,7 +26,7 @@
           />
         </a>
         <BaseLinkButton
-          href="https://github.com/nathanreyes/v-calendar"
+          href="https://github.com/evo-mark/evo-calendar"
           icon="IconExternalLink"
           >View on GitHub</BaseLinkButton
         >

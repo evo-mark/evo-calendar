@@ -1,6 +1,6 @@
 <template>
   <Example centered>
-    <VDatePicker v-model.range="range" />
+    <VEvoDatePicker v-model.range="range" />
     <div class="mt-2">{{ JSON.stringify(range) }}</div>
   </Example>
 </template>

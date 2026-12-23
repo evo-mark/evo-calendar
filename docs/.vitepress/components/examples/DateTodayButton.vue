@@ -1,5 +1,5 @@
 <template>
-  <VDatePicker ref="picker" v-model="date" color="indigo">
+  <VEvoDatePicker ref="picker" v-model="date" color="indigo">
     <template #footer>
       <div class="w-full px-3 pb-3">
         <button
@@ -10,7 +10,7 @@
         </button>
       </div>
     </template>
-  </VDatePicker>
+  </VEvoDatePicker>
 </template>
 
 <script setup lang="ts">

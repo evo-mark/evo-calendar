@@ -6,7 +6,7 @@
     <div v-if="visibility === 'click'" class="text-lg font-semibold mb-2 mt-0">
       Click
     </div>
-    <VCalendar :attributes="attributes" />
+    <VEvoCalendar :attributes="attributes" />
   </Example>
 </template>
 

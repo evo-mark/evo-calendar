@@ -24,7 +24,7 @@
     {{ date }}
   </div>
   <div class="mt-4">
-    <VDatePicker v-model="date" :model-modifiers="modifiers" />
+    <VEvoDatePicker v-model="date" :model-modifiers="modifiers" />
   </div>
 </template>
 

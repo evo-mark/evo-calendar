@@ -114,7 +114,7 @@
         </template>
       </div>
       <div class="flex justify-center">
-        <VCalendar
+        <VEvoCalendar
           ref="calendar"
           :rows="2"
           :transition="transition"

@@ -72,11 +72,18 @@ jobs:
 
       # Trusted publishing needs npm 11.5.1 or newer; provenance is attached automatically.
       # prepublishOnly builds the package.
+      # npm silently falls back to "ENEEDAUTH" when the OIDC exchange fails, so check the token is
+      # available and publish verbosely: a rejected exchange then logs npm's reason ("oidc Failed token exchange...").
       - name: Publish to npm
         if: contains(fromJSON('["major","minor","patch"]'), steps.bump.outputs.part)
         run: |
-          npm install -g npm@latest
-          npm publish
+          if [ -z "$ACTIONS_ID_TOKEN_REQUEST_URL" ] || [ -z "$ACTIONS_ID_TOKEN_REQUEST_TOKEN" ]; then
+            echo "::error::No GitHub OIDC token available. The job needs 'permissions: id-token: write'."
+            exit 1
+          fi
+          npm install -g npm@^11.5.1
+          echo "npm $(npm --version)"
+          npm publish --loglevel verbose
 
       - name: Push release tag
         if: contains(fromJSON('["major","minor","patch"]'), steps.bump.outputs.part)

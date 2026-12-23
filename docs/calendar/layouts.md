@@ -9,11 +9,11 @@ title: 'Layouts'
 To expand the component to the full width of its container, set the `expanded` prop.
 
 <Example>
-  <VCalendar expanded/>
+  <VEvoCalendar expanded/>
 </Example>
 
 ```html
-<VCalendar expanded />
+<VEvoCalendar expanded />
 ```
 
 ## Title Positioning
@@ -23,21 +23,21 @@ To make the title header left or right aligned, use the `title-position` prop.
 ### Left Aligned
 
 <Example centered>
-  <VCalendar title-position="left" />
+  <VEvoCalendar title-position="left" />
 </Example>
 
 ```html
-<VCalendar title-position="left" />
+<VEvoCalendar title-position="left" />
 ```
 
 ### Right Aligned
 
 <Example centered>
-  <VCalendar title-position="right" />
+  <VEvoCalendar title-position="right" />
 </Example>
 
 ```html
-<VCalendar title-position="right" />
+<VEvoCalendar title-position="right" />
 ```
 
 ## Weekly View
@@ -45,11 +45,11 @@ To make the title header left or right aligned, use the `title-position` prop.
 Set the `view` prop to display the calendar in 'weekly' view.
 
 <Example centered>
-  <VCalendar view="weekly" />
+  <VEvoCalendar view="weekly" />
 </Example>
 
 ```html
-<VCalendar view="weekly" />
+<VEvoCalendar view="weekly" />
 ```
 
 ## Weeknumbers
@@ -59,11 +59,11 @@ Set the `view` prop to display the calendar in 'weekly' view.
 Show week numbers by setting the `show-weeknumbers` prop.
 
 <Example centered>
-  <VCalendar show-weeknumbers />
+  <VEvoCalendar show-weeknumbers />
 </Example>
 
 ```html
-<VCalendar show-weeknumbers />
+<VEvoCalendar show-weeknumbers />
 ```
 
 By default, this will display the numbers on the left side within the calendar pane.
@@ -73,31 +73,31 @@ The `show-weeknumbers` can also be assigned to left and outside positions.
 ### Left Outside
 
 <Example centered>
-  <VCalendar show-weeknumbers="left-outside" />
+  <VEvoCalendar show-weeknumbers="left-outside" />
 </Example>
 
 ```html
-<VCalendar show-weeknumbers="left-outside" />
+<VEvoCalendar show-weeknumbers="left-outside" />
 ```
 
 ### Right
 
 <Example centered>
-  <VCalendar show-weeknumbers="right" />
+  <VEvoCalendar show-weeknumbers="right" />
 </Example>
 
 ```html
-<VCalendar show-weeknumbers="right" />
+<VEvoCalendar show-weeknumbers="right" />
 ```
 
 ### Right Outside
 
 <Example centered>
-  <VCalendar show-weeknumbers="right-outside" />
+  <VEvoCalendar show-weeknumbers="right-outside" />
 </Example>
 
 ```html
-<VCalendar show-weeknumbers="right-outside" />
+<VEvoCalendar show-weeknumbers="right-outside" />
 ```
 
 ### ISO Weeknumbers
@@ -107,11 +107,11 @@ To show ISO week numbers, use the `show-iso-weeknumbers` prop with the same conv
 Since ISO weeks start on Monday, it makes sense to also set Monday as the first day of the week when setting `show-iso-weeknumbers`.
 
 <Example centered>
-  <VCalendar :first-day-of-week="2" show-iso-weeknumbers />
+  <VEvoCalendar :first-day-of-week="2" show-iso-weeknumbers />
 </Example>
 
 ```html
-<VCalendar :first-day-of-week="2" show-iso-weeknumbers />
+<VEvoCalendar :first-day-of-week="2" show-iso-weeknumbers />
 ```
 
 <BaseAlert warning>
@@ -128,11 +128,11 @@ This is to ensure user interface consistency and prevents the calendar height fr
 However, these empty weeks can be 'trimmed' by setting the `trim-weeks` prop.
 
 <Example centered>
-  <VCalendar trim-weeks />
+  <VEvoCalendar trim-weeks />
 </Example>
 
 ```html
-<VCalendar trim-weeks>
+<VEvoCalendar trim-weeks>
 ```
 
 ## Footer
@@ -145,7 +145,7 @@ A `footer` slot may be used to insert content below the primary calendar content
 
 ```vue
 <template>
-  <VCalendar ref="calendar">
+  <VEvoCalendar ref="calendar">
     <template #footer>
       <div class="w-full px-4 pb-3">
         <button
@@ -156,7 +156,7 @@ A `footer` slot may be used to insert content below the primary calendar content
         </button>
       </div>
     </template>
-  </VCalendar>
+  </VEvoCalendar>
 </template>
 
 <script setup>
@@ -181,18 +181,16 @@ The slot may also be applied to date pickers.
 Use the `rows` and `columns` props to create multi-row and multi-column static layouts.
 
 <Example centered>
-  <VCalendar :rows="2"/>
+  <VEvoCalendar :rows="2"/>
 </Example>
 
 ```html
-<VCalendar :rows="2" />
+<VEvoCalendar :rows="2" />
 ```
 
 ## Responsive Layouts
 
-Previous to 3.0, `v-calendar` provided a `$screens` function out-of-the-box to help create computed properties based on the current screen size. To minimize package size and complexity, this built-in functionality has been removed.
-
-To reproduce this behavior, you can bind to computed `rows` or `columns` using your own logic, or install a 3rd-party plugin like [`vue-screen-utils`](https://github.com/nathanreyes/vue-screen-utils) that can create dynamic computed properties based on media queries or `ResizeObserver`.
+To create responsive layouts, you can bind to computed `rows` or `columns` using your own logic, or install a 3rd-party plugin like [`vue-screen-utils`](https://github.com/nathanreyes/vue-screen-utils) that can create dynamic computed properties based on media queries or `ResizeObserver`.
 
 For this example, we can use the `mapCurrent` function exported by [`vue-screen-utils`](https://github.com/nathanreyes/vue-screen-utils) to display 2 `columns` for large screens.
 
@@ -202,7 +200,7 @@ For this example, we can use the `mapCurrent` function exported by [`vue-screen-
 
 ```vue
 <template>
-  <VCalendar :columns="columns" />
+  <VEvoCalendar :columns="columns" />
 </template>
 <script setup>
 import { useScreens } from 'vue-screen-utils';
@@ -220,7 +218,7 @@ Next, for mobile layouts, we can expand the pane width to fill its container.
 
 ```vue
 <template>
-  <VCalendar :columns="columns" :expanded="expanded" />
+  <VEvoCalendar :columns="columns" :expanded="expanded" />
 </template>
 <script setup>
 import { useScreens } from 'vue-screen-utils';

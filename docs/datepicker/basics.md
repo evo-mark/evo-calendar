@@ -4,7 +4,7 @@ title: Date Picker | Basics
 
 # Basics
 
-`VDatePicker` is a feature-rich date picker component implemented as a wrapper for `VCalendar`. Thus, it accepts all same props and emits all of the same events.
+`VEvoDatePicker` is a feature-rich date picker component implemented as a wrapper for `VEvoCalendar`. Thus, it accepts all same props and emits all of the same events.
 
 It supports binding to both single dates and dates ranges. It can be configured for date and time selection modes, and can bind to various date types including dates, strings, numbers and even object date configurations.
 
@@ -12,7 +12,7 @@ In short, it was built build to handle most date picker needs.
 
 ## Selection modes
 
-`VDatePicker` can be configured to allow the user to select a date, date and time, or only time values via the `mode` prop.
+`VEvoDatePicker` can be configured to allow the user to select a date, date and time, or only time values via the `mode` prop.
 
 ### Date Mode
 
@@ -25,7 +25,7 @@ To limit user selection to only date components (month, day, year), use `mode: '
 
 ```vue
 <template>
-  <VDatePicker v-model="date" mode="date" />
+  <VEvoDatePicker v-model="date" mode="date" />
 </template>
 
 <script setup>
@@ -49,7 +49,7 @@ To allow user selection of date and time components, use `mode: 'dateTime'`. A t
 
 ```vue
 <template>
-  <VDatePicker v-model="date" mode="dateTime" />
+  <VEvoDatePicker v-model="date" mode="dateTime" />
 </template>
 
 <script setup>
@@ -68,7 +68,7 @@ To limit user selection to only time components (hours, minutes, seconds), use `
 
 ```vue
 <template>
-  <VDatePicker v-model="date" mode="time" />
+  <VEvoDatePicker v-model="date" mode="time" />
 </template>
 
 <script setup>
@@ -89,7 +89,7 @@ To prevent this, set the `is-required` prop.
 
 ```vue
 <template>
-  <VDatePicker v-model="date" mode="dateTime" is-required />
+  <VEvoDatePicker v-model="date" mode="dateTime" is-required />
 </template>
 
 <script setup>
@@ -129,7 +129,7 @@ If an alternate model format is needed, set the `masks.modelValue` property with
 
 ```vue
 <template>
-  <VDatePicker v-model.string="customer.birthday" :masks="masks" />
+  <VEvoDatePicker v-model.string="customer.birthday" :masks="masks" />
 </template>
 
 <script setup>
@@ -179,7 +179,7 @@ The `is-range` prop will continue to be supported, but may be deprecated in a fu
 
 ```vue
 <template>
-  <VDatePicker v-model.range="range" mode="dateTime" />
+  <VEvoDatePicker v-model.range="range" mode="dateTime" />
 </template>
 
 <script setup>
@@ -202,7 +202,7 @@ Modifiers may be combined. For example, we could bind to a date range with numbe
 
 ```vue
 <template>
-  <VDatePicker v-model.range.number="range" />
+  <VEvoDatePicker v-model.range.number="range" />
 </template>
 
 <script setup>
@@ -221,7 +221,7 @@ Use `disabled-dates` to prevent selection of dates that intersect the disabled d
 
 ```vue
 <template>
-  <VDatePicker v-model="date" :disabled-dates="disabledDates" />
+  <VEvoDatePicker v-model="date" :disabled-dates="disabledDates" />
 </template>
 
 <script setup>
@@ -247,7 +247,7 @@ Similarly, `disabled-dates` will prevent dragging over secified dates for date r
 
 ```vue
 <template>
-  <VDatePicker v-model.range="range" :disabled-dates="disabledDates" />
+  <VEvoDatePicker v-model.range="range" :disabled-dates="disabledDates" />
 </template>
 
 <script setup>

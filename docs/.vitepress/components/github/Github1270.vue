@@ -1,5 +1,5 @@
 <template>
-  <VDatePicker v-model.range="range" mode="datetime">
+  <VEvoDatePicker v-model.range="range" mode="datetime">
     <template #default="{ inputValue, inputEvents }">
       <div class="flex justify-center items-center space-x-2">
         <input
@@ -14,7 +14,7 @@
         />
       </div>
     </template>
-  </VDatePicker>
+  </VEvoDatePicker>
 </template>
 <script setup>
 import { ref } from 'vue';

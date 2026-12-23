@@ -1,5 +1,5 @@
 <template>
-  <VCalendar
+  <VEvoCalendar
     :initial-page="{ month: 1, year: 2018 }"
     :attributes="attributes"
   />

@@ -2,28 +2,22 @@
 title: Welcome
 ---
 
-# VCalendar
+# EvoCalendar
 
-Welcome to VCalendar, a calendar a date picker plugin for Vue.js.
+Welcome to EvoCalendar, a calendar and date picker plugin for Vue.js.
 
-Version 3 brings a host of feature improvements and bug fixes, including [weekly views](/calendar/layouts.html#weekly-view), a [simplified time picker](/datepicker/time-picker), [repeating date ranges](/calendar/dates.html#repeating-dates), [time rules](/datepicker/time-rules), and performance improvements.
-
-If upgrading from version 2.0, be sure to view the [upgrade guide](/getting-started/upgrade-guide) for breaking changes.
+Features include [weekly views](/calendar/layouts.html#weekly-view), a [simple time picker](/datepicker/time-picker), [repeating date ranges](/calendar/dates.html#repeating-dates) and [time rules](/datepicker/time-rules).
 
 <div class="flex flex-col sm:flex-row space-y-4 sm:space-x-4 sm:space-y-0 not-prose">
   <BaseButton url="/getting-started/installation">
     <span>Get Started</span>
     <IconArrowRight class="w-4 h-4 text-accent-200" />
   </BaseButton>
-  <BaseButton url="https://v2.vcalendar.io" light>
-    View 2.0 Documentation
-    <IconArrowRight class="w-4 h-4 text-accent-400" />
-  </BaseButton>
 </div>
 
 ## Theme
 
-VCalendar provides attractive default styling based on simple colors and dark mode.
+EvoCalendar provides attractive default styling based on simple colors and dark mode.
 
 <Example centered no-code>
   <ThemeColors show-dark-mode />
@@ -61,7 +55,7 @@ Decorate calendars with attributes on specified dates or date ranges. They can e
 
 ## Date Picker
 
-`VDatePicker` is a feature-rich date picker component implemented as a wrapper for `VCalendar`, which can easily bind to a variety of date formats.
+`VEvoDatePicker` is a feature-rich date picker component implemented as a wrapper for `VEvoCalendar`, which can easily bind to a variety of date formats.
 
 <Example centered no-code>
   <DateWithValue mode="date" />

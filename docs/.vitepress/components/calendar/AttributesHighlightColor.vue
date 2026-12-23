@@ -1,5 +1,5 @@
 <template>
-  <VCalendar :attributes="attrs" />
+  <VEvoCalendar :attributes="attrs" />
 </template>
 
 <script>

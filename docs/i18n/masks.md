@@ -2,7 +2,7 @@
 
 ## Mask Targets
 
-Masks are used to properly format and/or parse dates for `VCalendar` and `VDatePicker`.
+Masks are used to properly format and/or parse dates for `VEvoCalendar` and `VEvoDatePicker`.
 
 | Property Name | Target Area | Default Mask |
 | ------------ | ----------- | -------------- |
@@ -16,9 +16,9 @@ Masks are used to properly format and/or parse dates for `VCalendar` and `VDateP
 
 ### Parsing using multiple masks
 
-Note how an array was used to specify the `input` mask for `VDatePicker`. This is because it uses the supplied masks(s) to parse, as well as display, the selected date. The first supplied mask is used to display the date selection, while all masks are used (from first to last) to parse the date string. The first successfully parsed date is used as the selected date. This provides more flexibility for the user when manually typing in dates.
+Note how an array was used to specify the `input` mask for `VEvoDatePicker`. This is because it uses the supplied masks(s) to parse, as well as display, the selected date. The first supplied mask is used to display the date selection, while all masks are used (from first to last) to parse the date string. The first successfully parsed date is used as the selected date. This provides more flexibility for the user when manually typing in dates.
 
-By default, `VDatePicker` will first try and use the localized long date mask to parse the date, but will also try to parse masks that are globally unambiguous (*YYYY-MM-DD* and *YYYY/MM/DD*). Furthermore, because `VDatePicker` uses its own parsing logic ([rather than relying on the browser's inconsistent `Date.parse` function](http://blog.dygraphs.com/2012/03/javascript-and-dates-what-mess.html)), it can properly parse ISO-8601 dates to the user's local time zone instead of converting to UTC.
+By default, `VEvoDatePicker` will first try and use the localized long date mask to parse the date, but will also try to parse masks that are globally unambiguous (*YYYY-MM-DD* and *YYYY/MM/DD*). Furthermore, because `VEvoDatePicker` uses its own parsing logic ([rather than relying on the browser's inconsistent `Date.parse` function](http://blog.dygraphs.com/2012/03/javascript-and-dates-what-mess.html)), it can properly parse ISO-8601 dates to the user's local time zone instead of converting to UTC.
 
 If you plan on targeting browsers from multiple locales, it is probably best to defer to the default mask settings.
 

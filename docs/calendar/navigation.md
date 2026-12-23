@@ -15,11 +15,11 @@ There are 2 primary methods for navigating the calendar within the header.
 2. Navigation popover to more easily skip to a specific month/year.
 
 <Example centered>
-  <VCalendar />
+  <VEvoCalendar />
 </Example>
 
 ```html
-<VCalendar />
+<VEvoCalendar />
 ```
 
 ### Month Steps
@@ -29,7 +29,7 @@ By default, the calendar will navigate to the month following the last current d
 This default step amount is equal to the number of rows multiplied by the number of columns in a given layout (2 rows x 1 column = 2).
 
 <Example centered>
-  <VCalendar :rows="2" />
+  <VEvoCalendar :rows="2" />
 </Example>
 
 However, the `step` prop can be used to configure a custom month interval.
@@ -37,11 +37,11 @@ However, the `step` prop can be used to configure a custom month interval.
 For example, instead of moving forward by 2 months in the previous example, we can instead force it move by 1 month.
 
 <Example centered>
-  <VCalendar :rows="2" :step="1" />
+  <VEvoCalendar :rows="2" :step="1" />
 </Example>
 
 ```html
-<VCalendar :rows="2" :step="1" />
+<VEvoCalendar :rows="2" :step="1" />
 ```
 
 ### Min & Max Dates
@@ -51,21 +51,21 @@ If `min-date` or `max-date` props are assigned, this will disable navigation for
 #### Min Date
 
 <Example centered>
-  <VCalendar :min-date="new Date()" />
+  <VEvoCalendar :min-date="new Date()" />
 </Example>
 
 ```html
-<VCalendar :min-date="new Date()" />
+<VEvoCalendar :min-date="new Date()" />
 ```
 
 #### Max Date
 
 <Example centered>
-  <VCalendar :max-date="new Date()" />
+  <VEvoCalendar :max-date="new Date()" />
 </Example>
 
 ```html
-<VCalendar :max-date="new Date()" />
+<VEvoCalendar :max-date="new Date()" />
 ```
 
 ## Key Commands
@@ -74,7 +74,7 @@ If `min-date` or `max-date` props are assigned, this will disable navigation for
   A calendar day must be in focus in order for key commands to be recognized.
 </BaseAlert>
 
-Both `VCalendar` and `VDatePicker` now support the following key commands for navigation:
+Both `VEvoCalendar` and `VEvoDatePicker` now support the following key commands for navigation:
 
 | Command | Action |
 | --- | --- |
@@ -131,7 +131,7 @@ Calling `moveBy(num)` with a **negative** number will move **backwards** by a gi
 
 ```vue
 <template>
-  <VCalendar ref="calendar">
+  <VEvoCalendar ref="calendar">
 </template>
 
 <script setup>

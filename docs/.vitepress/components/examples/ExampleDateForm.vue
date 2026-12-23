@@ -10,7 +10,7 @@
         >Select Date</label
       >
       <div class="flex w-full">
-        <VDatePicker v-model="date" :popover="popover">
+        <VEvoDatePicker v-model="date" :popover="popover">
           <template #default="{ inputValue, inputEvents }">
             <input
               id="date"
@@ -20,7 +20,7 @@
               v-on="inputEvents"
             />
           </template>
-        </VDatePicker>
+        </VEvoDatePicker>
         <button
           type="button"
           class="text-white font-bold py-2 px-4 rounded-r-sm user-select-none focus:outline-hidden"

@@ -18,7 +18,7 @@
 		}
 	],
 	"repository": "https://github.com/evo-mark/evo-calendar",
-	"homepage": "https://vcalendar.io",
+	"homepage": "https://evo-mark.github.io/evo-calendar/",
 	"main": "dist/cjs/index.js",
 	"module": "dist/es/index.js",
 	"jsdelivr": "dist/iife/index.js",

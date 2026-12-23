@@ -1,5 +1,5 @@
 <template>
-  <VDatePicker v-model="model" :attributes="attrs" @dayclick="dateSelected" />
+  <VEvoDatePicker v-model="model" :attributes="attrs" @dayclick="dateSelected" />
 </template>
 
 <script>

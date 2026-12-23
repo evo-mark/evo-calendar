@@ -5,7 +5,7 @@
         <input id="darkmode" v-model="isDark" type="checkbox" />
         <label for="darkmode"> Dark Mode </label>
       </div>
-      <VCalendar :is-dark="isDark" />
+      <VEvoCalendar :is-dark="isDark" />
     </div>
   </Example>
 </template>

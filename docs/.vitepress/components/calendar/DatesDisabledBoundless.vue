@@ -1,5 +1,5 @@
 <template>
-  <VCalendar :disabled-dates="disabledDates" />
+  <VEvoCalendar :disabled-dates="disabledDates" />
 </template>
 
 <script setup>

@@ -10,7 +10,7 @@ Rules can be defined for time components, including `hours`, `minutes`, `seconds
 
 ### Default bahavior
 
-First, it's important to note that, with no rules present, `VDatePicker` will **not** apply any time modifications to a bound date during the mounting phase. This ensures data consistency throughout your web application.
+First, it's important to note that, with no rules present, `VEvoDatePicker` will **not** apply any time modifications to a bound date during the mounting phase. This ensures data consistency throughout your web application.
 
 After initial mount, if the user selects new dates in the calendar, only the year, month and day components are updated. If the user selects a new time component in the time picker, only those components are updated, respectively.
 
@@ -20,7 +20,7 @@ After initial mount, if the user selects new dates in the calendar, only the yea
 
 ```vue
 <template>
-  <VDatePicker v-model="date" />
+  <VEvoDatePicker v-model="date" />
 </template>
 
 <script setup>
@@ -34,7 +34,7 @@ const date = ref(new Date());
 
 Let's start with a simple example to show how rules work. We can zero-out time components by setting a `rules` prop object with hard-coded values for the time component keys.
 
-Note how the **Value** displayed below shows the zero-ed out time components. A date was passed in (`new Date()`) and `VDatePicker` applied the rules on mount and re-emitted the new date value.
+Note how the **Value** displayed below shows the zero-ed out time components. A date was passed in (`new Date()`) and `VEvoDatePicker` applied the rules on mount and re-emitted the new date value.
 
 <Example centered>
   <DateRulesIntroDate />
@@ -42,7 +42,7 @@ Note how the **Value** displayed below shows the zero-ed out time components. A 
 
 ```vue
 <template>
-  <VDatePicker v-model="date" :rules="rules" />
+  <VEvoDatePicker v-model="date" :rules="rules" />
 </template>
 
 <script setup>
@@ -84,7 +84,7 @@ For date ranges, we can normalize the start time to the start of day and the end
 ```vue
 <template>
   <DateModePicker v-model="mode" />
-  <VDatePicker v-model.range="range" :mode="mode" :rules="rules" />
+  <VEvoDatePicker v-model.range="range" :mode="mode" :rules="rules" />
 </template>
 
 <script setup>
@@ -143,7 +143,7 @@ A rule with a single number will limit selection to that value. For example, may
 
 ```vue
 <template>
-  <VDatePicker v-model="date" mode="dateTime" :rules="rules" />
+  <VEvoDatePicker v-model="date" mode="dateTime" :rules="rules" />
 </template>
 
 <script setup>
@@ -168,7 +168,7 @@ A rule with an array of numbers will limit selection to values in the list.
 
 ```vue
 <template>
-  <VDatePicker v-model="date" mode="dateTime" :rules="rules" is24hr />
+  <VEvoDatePicker v-model="date" mode="dateTime" :rules="rules" is24hr />
 </template>
 
 <script setup>
@@ -189,7 +189,7 @@ For this example, we are limiting hours and using `is24hr` to enable 24-hour mod
 
 ```vue
 <template>
-  <VDatePicker v-model="date" mode="dateTime" :rules="rules" />
+  <VEvoDatePicker v-model="date" mode="dateTime" :rules="rules" />
 </template>
 
 <script setup>
@@ -222,7 +222,7 @@ All of the properties are optional and may be used in any combination. For examp
 
 ```vue
 <template>
-  <VDatePicker v-model="date" mode="dateTime" :rules="rules" />
+  <VEvoDatePicker v-model="date" mode="dateTime" :rules="rules" />
 </template>
 
 <script setup>
@@ -276,7 +276,7 @@ These are the most flexible type of rules. For example, we could limit time sele
 
 ```vue
 <template>
-  <VDatePicker v-model="date" mode="dateTime" :rules="rules" />
+  <VEvoDatePicker v-model="date" mode="dateTime" :rules="rules" />
 </template>
 
 <script setup>
@@ -295,7 +295,7 @@ const rules = ref({
 
 ## Auto Rules
 
-`VDatePicker` can make a "best guess" for what rules to apply based on the current date `mode` and `time-accuracy` props.
+`VEvoDatePicker` can make a "best guess" for what rules to apply based on the current date `mode` and `time-accuracy` props.
 
 For example, using `mode: 'date'` will zero-out hours, minutes, seconds and milliseconds. Otherwise, the `time-accuracy` prop will only zero-out components more accurate than the current setting. Finally, more adjustments could be made when using the `range` modifier.
 
@@ -307,7 +307,7 @@ For example, using `mode: 'date'` will zero-out hours, minutes, seconds and mill
 <template>
   <DateModePicker v-model="mode" />
   <TimeAccuracyPicker v-model="timeAccuracy" />
-  <VDatePicker
+  <VEvoDatePicker
     v-model="date"
     :mode="mode"
     :time-accuracy="timeAccuracy"

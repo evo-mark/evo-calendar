@@ -8,7 +8,7 @@
 
 ```vue
 <template>
-  <VDatePicker v-model="date" mode="dateTime" :rules="rules" />
+  <VEvoDatePicker v-model="date" mode="dateTime" :rules="rules" />
 </template>
 
 <script setup>
@@ -32,7 +32,7 @@ const rules = {
 
 ```vue
 <template>
-  <VDatePicker v-model.range="date" mode="dateTime" :rules="rules" />
+  <VEvoDatePicker v-model.range="date" mode="dateTime" :rules="rules" />
 </template>
 
 <script setup>

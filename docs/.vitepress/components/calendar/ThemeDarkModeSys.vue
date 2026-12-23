@@ -1,5 +1,5 @@
 <template>
   <Example centered>
-    <VCalendar is-dark="system" />
+    <VEvoCalendar is-dark="system" />
   </Example>
 </template>

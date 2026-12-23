@@ -1,5 +1,5 @@
 <template>
-  <VDatePicker v-model="date" locale="de">
+  <VEvoDatePicker v-model="date" locale="de">
     <template #default="{ inputValue, inputEvents }">
       <input
         :value="inputValue"
@@ -7,7 +7,7 @@
         v-on="inputEvents"
       />
     </template>
-  </VDatePicker>
+  </VEvoDatePicker>
 </template>
 
 <script setup>

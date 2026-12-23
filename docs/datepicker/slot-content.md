@@ -2,7 +2,7 @@
 
 ## Default slot
 
-When a default slot is used with `VDatePicker`, that content will display instead of the calendar picker.
+When a default slot is used with `VEvoDatePicker`, that content will display instead of the calendar picker.
 
 <Example centered>
   <DateSimpleSlot />
@@ -10,7 +10,7 @@ When a default slot is used with `VDatePicker`, that content will display instea
 
 ```vue
 <template>
-  <VDatePicker v-model="date">
+  <VEvoDatePicker v-model="date">
     <template #default="{ togglePopover }">
       <button
         class="px-3 py-2 bg-blue-500 text-sm text-white font-semibold rounded-md"
@@ -19,7 +19,7 @@ When a default slot is used with `VDatePicker`, that content will display instea
         Select date
       </button>
     </template>
-  </VDatePicker>
+  </VEvoDatePicker>
 </template>
 ```
 
@@ -45,7 +45,7 @@ interface DatePickerContext {
 
 ## Input element
 
-To support date text entry, provide a custom `input` element as the default slot. `VDatePicker` provides formatting, parsing and event handling out of the box via the following slot props:
+To support date text entry, provide a custom `input` element as the default slot. `VEvoDatePicker` provides formatting, parsing and event handling out of the box via the following slot props:
 
 - `inputValue`: The is the value you should bind to your input. This value will update as new dates are assigned and validated by the component.
 - `inputEvents`: These events include handlers for events that manage debounce, value updates and showing/hiding the popover (as specified via the `popover` prop).
@@ -61,11 +61,11 @@ To exclude popover events from `inputEvents`, assign a falsy value to the `popov
 
 ```vue
 <template>
-  <VDatePicker v-model="date">
+  <VEvoDatePicker v-model="date">
     <template #default="{ inputValue, inputEvents }">
       <BaseInput :value="inputValue" v-on="inputEvents" />
     </template>
-  </VDatePicker>
+  </VEvoDatePicker>
 </template>
 
 <script setup>
@@ -84,7 +84,7 @@ When binding to a date range and providing custom `input` elements, the `inputVa
 
 ```vue
 <template>
-  <VDatePicker v-model="range" is-range>
+  <VEvoDatePicker v-model="range" is-range>
     <template #default="{ inputValue, inputEvents }">
       <div class="flex justify-center items-center">
         <BaseInput :value="inputValue.start" v-on="inputEvents.start" />
@@ -92,7 +92,7 @@ When binding to a date range and providing custom `input` elements, the `inputVa
         <BaseInput :value="inputValue.end" v-on="inputEvents.end" />
       </div>
     </template>
-  </VDatePicker>
+  </VEvoDatePicker>
 </template>
 
 <script setup>
@@ -115,11 +115,11 @@ Use the `input-debounce` prop (in milliseconds) to set a custom debounce duratio
 
 ```vue
 <template>
-  <VDatePicker v-model="date" :input-debounce="500">
+  <VEvoDatePicker v-model="date" :input-debounce="500">
     <template #default="{ inputValue, inputEvents }">
       <BaseInput :value="inputValue" v-on="inputEvents" />
     </template>
-  </VDatePicker>
+  </VEvoDatePicker>
 </template>
 
 <script setup>
@@ -138,11 +138,11 @@ To completely disable value updates as the user types, set the `update-on-input`
 
 ```vue
 <template>
-  <VDatePicker v-model="date" :update-on-input="false">
+  <VEvoDatePicker v-model="date" :update-on-input="false">
     <template v-slot="{ inputValue, inputEvents }">
       <BaseInput :value="inputValue" v-on="inputEvents" />
     </template>
-  </VDatePicker>
+  </VEvoDatePicker>
 </template>
 
 <script setup>
@@ -165,11 +165,11 @@ However, a `locale` prop can be provided to override this setting. This could be
 
 ```vue
 <template>
-  <VDatePicker v-model="date" :locale="locale">
+  <VEvoDatePicker v-model="date" :locale="locale">
     <template v-slot="{ inputValue, inputEvents }">
       <BaseInput :value="inputValue" v-on="inputEvents" />
     </template>
-  </VDatePicker>
+  </VEvoDatePicker>
 </template>
 
 <script setup>
@@ -193,11 +193,11 @@ Alternatively, if you wish to keep the locale, but just override the locale's in
 
 ```vue
 <template>
-  <VDatePicker v-model="date" :masks="masks">
+  <VEvoDatePicker v-model="date" :masks="masks">
     <template v-slot="{ inputValue, inputEvents }">
       <BaseInput :value="inputValue" v-on="inputEvents" />
     </template>
-  </VDatePicker>
+  </VEvoDatePicker>
 </template>
 
 <script setup>
@@ -252,11 +252,11 @@ Now, if the `inputEvents` have been properly bound to an `input` element, then t
 
 ```vue
 <template>
-  <VDatePicker v-model="date" :popover="popover">
+  <VEvoDatePicker v-model="date" :popover="popover">
     <template #default="{ inputValue, inputEvents }">
       <BaseInput :value="inputValue" v-on="inputEvents" />
     </template>
-  </VDatePicker>
+  </VEvoDatePicker>
 </template>
 
 <script setup>
@@ -277,11 +277,11 @@ To customize this behavior, provide a custom `PopoverOptions` object.
 
 ```vue
 <template>
-  <VDatePicker v-model="date" :popover="popover">
+  <VEvoDatePicker v-model="date" :popover="popover">
     <template #default="{ inputValue, inputEvents }">
       <BaseInput :value="inputValue" v-on="inputEvents" />
     </template>
-  </VDatePicker>
+  </VEvoDatePicker>
 </template>
 
 <script setup>
@@ -308,7 +308,7 @@ You may choose to not bind popover behavior to the `inputEvents`, or you may not
 
 ```vue
 <template>
-  <VDatePicker v-model="date" :popover="false">
+  <VEvoDatePicker v-model="date" :popover="false">
     <template #default="{ togglePopover, inputValue, inputEvents }">
       <div
         class="flex rounded-lg border border-gray-300 dark:border-gray-600 overflow-hidden"
@@ -326,7 +326,7 @@ You may choose to not bind popover behavior to the `inputEvents`, or you may not
         />
       </div>
     </template>
-  </VDatePicker>
+  </VEvoDatePicker>
 </template>
 
 <script setup>

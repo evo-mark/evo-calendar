@@ -4,7 +4,7 @@
       <h3 class="text-lg font-sans font-medium">Calendar</h3>
     </div>
     <div>
-      <VCalendar title-position="left" transparent borderless />
+      <VEvoCalendar title-position="left" transparent borderless />
     </div>
   </div>
 </template>

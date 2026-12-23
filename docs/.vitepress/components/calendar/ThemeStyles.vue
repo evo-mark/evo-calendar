@@ -1,5 +1,5 @@
 <template>
-  <VCalendar class="my-calendar" />
+  <VEvoCalendar class="my-calendar" />
 </template>
 
 <style>

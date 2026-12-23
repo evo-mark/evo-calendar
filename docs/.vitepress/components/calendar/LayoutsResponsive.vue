@@ -1,5 +1,5 @@
 <template>
-  <VCalendar :columns="columns" />
+  <VEvoCalendar :columns="columns" />
 </template>
 <script setup>
 import { useScreens } from 'vue-screen-utils';

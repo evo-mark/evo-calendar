@@ -38,11 +38,11 @@
       <slot name="header" />
     </div>
     <!--Date Picker-->
-    <VDatePicker v-bind="$attrs">
+    <VEvoDatePicker v-bind="$attrs">
       <template v-for="(index, name) in $slots" #[name]="props">
         <slot :name="name" v-bind="props" />
       </template>
-    </VDatePicker>
+    </VEvoDatePicker>
   </div>
 </template>
 

@@ -11,5 +11,5 @@ async function move() {
 </script>
 <template>
   <BaseButton class="mb-4" @click="move"> Move </BaseButton>
-  <VCalendar ref="calendar" />
+  <VEvoCalendar ref="calendar" />
 </template>

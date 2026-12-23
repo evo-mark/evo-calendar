@@ -1,5 +1,5 @@
 <template>
-  <VCalendar
+  <VEvoCalendar
     ref="calendar"
     view="weekly"
     :attributes="attrs"

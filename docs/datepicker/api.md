@@ -8,7 +8,7 @@ title: 'API'
 
 <BaseAlert title="Prop Support">
 
-`VDatePicker` accepts all the same props as [VCalendar](/calendar/api#props).
+`VEvoDatePicker` accepts all the same props as [EvoCalendar](/calendar/api#props).
 </BaseAlert>
 
 | Name | Type | Default |
@@ -30,7 +30,7 @@ title: 'API'
 
 <BaseAlert title="Event Support">
 
-`VDatePicker` emits all the same events as [Calendar](/calendar/api#events).
+`VEvoDatePicker` emits all the same events as [Calendar](/calendar/api#events).
 </BaseAlert>
 
 | Event | Parameter Type |
@@ -46,7 +46,7 @@ title: 'API'
 
 <BaseAlert title="Event Support">
 
-`VDatePicker` supports all the same slots as [Calendar](/calendar/api#slots).
+`VEvoDatePicker` supports all the same slots as [Calendar](/calendar/api#slots).
 </BaseAlert>
 
 | Name | Props |

@@ -1,6 +1,6 @@
 <template>
   <Example centered>
-    <VCalendar :attributes="attrs" :timezone="timezone" />
+    <VEvoCalendar :attributes="attrs" :timezone="timezone" />
     <FullTimezonePicker v-model="timezone" />
   </Example>
 </template>

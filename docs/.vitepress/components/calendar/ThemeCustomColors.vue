@@ -11,7 +11,7 @@ const attrs = ref([
 
 <template>
   <Example centered>
-    <VCalendar color="sky-blue" :attributes="attrs" />
+    <VEvoCalendar color="sky-blue" :attributes="attrs" />
   </Example>
 </template>
 

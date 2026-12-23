@@ -1,18 +1,18 @@
 # Theme
 
-VCalendar supports some basic helper props to avoid having to manually [override styles](#custom-styles).
+EvoCalendar supports some basic helper props to avoid having to manually [override styles](#custom-styles).
 
 ## Borderless
 
 Set the `borderless` prop to simple reset the border width and radius.
 
 <Example centered>
-  <VCalendar borderless />
+  <VEvoCalendar borderless />
 </Example>
 
 ```vue
 <template>
-  <VCalendar borderless />
+  <VEvoCalendar borderless />
 </template>
 ```
 
@@ -21,18 +21,18 @@ Set the `borderless` prop to simple reset the border width and radius.
 Set the `transparent` prop to reset the background color. This prop should be used if embedding the calendar within another container. Most often, this prop should be set in combination with the `borderless` prop.
 
 <Example centered>
-  <VCalendar transparent borderless />
+  <VEvoCalendar transparent borderless />
 </Example>
 
 ```vue
 <template>
-  <VCalendar transparent borderless />
+  <VEvoCalendar transparent borderless />
 </template>
 ```
 
 ## Colors
 
-VCalendar ships with support for 10 colors: **gray**, **red**, **orange**, **yellow**, **green**, **teal**, **blue**, **indigo**, **purple**, **pink**.
+EvoCalendar ships with support for 10 colors: **gray**, **red**, **orange**, **yellow**, **green**, **teal**, **blue**, **indigo**, **purple**, **pink**.
 
 You can apply a theme color with the `color` prop.
 
@@ -42,7 +42,7 @@ You can apply a theme color with the `color` prop.
 
 ```vue
 <template>
-  <VCalendar
+  <VEvoCalendar
     :initial-page="{ month: 4, year: 2019 }"
     :color="selectedColor"
     :attributes="attrs"
@@ -66,7 +66,7 @@ Colors may be added or customized using [CSS variables](#css-variables)
 
 ## Dark Mode
 
-VCalendar supports a variety of dark mode strategies to ensure compatibility with your application. They are all configured by the `is-dark` prop.
+EvoCalendar supports a variety of dark mode strategies to ensure compatibility with your application. They are all configured by the `is-dark` prop.
 
 ### Manual Strategy
 
@@ -86,7 +86,7 @@ By default, `is-dark` is `false`, so if left unassigned, the calendar will alway
     <input id="darkmode" type="checkbox" v-model="isDark" />
     <label for="darkmode"> Dark Mode </label>
   </div>
-  <VCalendar :is-dark="isDark" />
+  <VEvoCalendar :is-dark="isDark" />
 </div>
 </template>
 <script setup>
@@ -105,7 +105,7 @@ For example, to view the effect on the Mac, you can navigate to  **System Prefer
 
 ```vue
 <template>
-  <VCalendar is-dark="system" />
+  <VEvoCalendar is-dark="system" />
 </template>
 ```
 
@@ -118,24 +118,24 @@ For example, most calendars on this site sync with this site's dark mode by watc
 To use the class strategy, pass an object with the element `selector` and `darkClass` to check against. Any class updates made on the element are watched with a `MutationObserver` to detect future changes made by the user.
 
 <Example centered>
-  <VCalendar :is-dark="{ selector: ':root', darkClass: 'dark' }" />
+  <VEvoCalendar :is-dark="{ selector: ':root', darkClass: 'dark' }" />
 </Example>
 
 ```html
 <template>
-  <VCalendar is-dark="{ selector: ':root', darkClass: 'dark' }" />
+  <VEvoCalendar is-dark="{ selector: ':root', darkClass: 'dark' }" />
 <template>
 ```
 
 Because `:root` and `dark` are the default `selector` and `darkClass`, respectively, a simple object could be passed to achieve the same effect.
 
 <Example centered>
-  <VCalendar :is-dark="{}" />
+  <VEvoCalendar :is-dark="{}" />
 </Example>
 
 ```html
 <template>
-  <VCalendar is-dark="{}" />
+  <VEvoCalendar is-dark="{}" />
 <template>
 ```
 
@@ -157,7 +157,7 @@ First we can simply apply a global style that will affect all calendars. It is r
 
 ```vue
 <template>
-  <VCalendar />
+  <VEvoCalendar />
 </template>
 
 <style>
@@ -177,7 +177,7 @@ We can also apply a custom class to the component itself to target specific inst
 
 ```vue
 <template>
-  <VCalendar class="my-calendar" />
+  <VEvoCalendar class="my-calendar" />
 </template>
 
 <style>
@@ -198,7 +198,7 @@ If applying custom styles within a scoped component, then the `:deep()` pseudo-c
 ```vue
 <template>
   <div class="my-calendar">
-    <VCalendar />
+    <VEvoCalendar />
   </div>
 </template>
 
@@ -213,7 +213,7 @@ If applying custom styles within a scoped component, then the `:deep()` pseudo-c
 
 Colors and other styles for both light and dark modes may be customized by overriding css variables defined within your own custom theme stylesheet.
 
-Use the [default stylesheet](https://github.com/nathanreyes/v-calendar/blob/v3/src/styles/theme.css) as a guide.
+Use the [default stylesheet](https://github.com/evo-mark/evo-calendar/blob/main/src/styles/theme.css) as a guide.
 
 ### Adding a custom color
 
@@ -251,7 +251,7 @@ const attrs = ref([
 ]);
 </script>
 <template>
-  <VCalendar color="sky-blue" :attributes="attrs" />
+  <VEvoCalendar color="sky-blue" :attributes="attrs" />
 </template>
 ```
 

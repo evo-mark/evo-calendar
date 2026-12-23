@@ -4,7 +4,7 @@ title: 'Timezones'
 
 # Timezones
 
-To assign a timezone, pass the `timezone: String` prop with the desired timezone setting for either `VDatePicker` or `VCalendar`.
+To assign a timezone, pass the `timezone: String` prop with the desired timezone setting for either `VEvoDatePicker` or `VEvoCalendar`.
 
 Reference this [stack overflow](https://stackoverflow.com/questions/38399465/how-to-get-list-of-all-timezones-in-javascript) question for guidance on obtaining a base list of available timezones. In addition to the timezones supported, `UTC` may be used for the Coordinated Universal Time setting.
 
@@ -19,7 +19,7 @@ The `timezone` prop is used to set the beginning and ending time boundaries for 
 ```vue
 <template>
   <TimezonePicker v-model="timezone" />
-  <VCalendar :attributes="attrs" :timezone="timezone" />
+  <VEvoCalendar :attributes="attrs" :timezone="timezone" />
 </template>
 
 <script setup>
@@ -61,14 +61,14 @@ const attrs = ref([
 
 ## Date Picker
 
-When using the `timezone` prop with `VDatePicker`, the displayed time will reflect the time associated with the date in the specified timezone.
+When using the `timezone` prop with `VEvoDatePicker`, the displayed time will reflect the time associated with the date in the specified timezone.
 
 <TimezonesPickerTime />
 
 ```vue
 <template>
   <TimezonePicker v-model="timezone" />
-  <VDatePicker mode="dateTime" v-model.range="range" :timezone="timezone" />
+  <VEvoDatePicker mode="dateTime" v-model.range="range" :timezone="timezone" />
 </template>
 
 <script>
@@ -92,7 +92,7 @@ Assigned `rules` will respect the assigned `timezone`, or the local browser's ti
 
 ```vue
 <template>
-  <VDatePicker v-model.range="range" :rules="rules" timezone="UTC" />
+  <VEvoDatePicker v-model.range="range" :rules="rules" timezone="UTC" />
 </template>
 
 <script setup>

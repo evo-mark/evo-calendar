@@ -13,9 +13,8 @@ function nav() {
       items: [
         {
           text: 'Changelog',
-          link: 'https://github.com/nathanreyes/v-calendar/blob/v3/CHANGELOG.md',
+          link: 'https://github.com/evo-mark/evo-calendar/blob/main/CHANGELOG.md',
         },
-        { text: '2.0', link: 'https://v2--vcalendar.netlify.app/' },
       ],
     },
   ];
@@ -61,10 +60,6 @@ function sidebar() {
         text: 'Getting Started',
         items: [
           { text: 'Installation', link: '/getting-started/installation' },
-          {
-            text: 'Upgrade Guide',
-            link: '/getting-started/upgrade-guide',
-          },
         ],
       },
       // Calendar
@@ -149,7 +144,7 @@ function sidebar() {
 }
 
 export default defineConfig({
-  title: 'VCalendar',
+  title: 'EvoCalendar',
   // Served from https://evo-mark.github.io/evo-calendar/
   base: '/evo-calendar/',
   description: 'An elegant calendar and datepicker plugin for Vuejs.',
@@ -173,18 +168,13 @@ export default defineConfig({
   themeConfig: {
     nav: nav(),
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/nathanreyes/v-calendar' },
+      { icon: 'github', link: 'https://github.com/evo-mark/evo-calendar' },
     ],
     outline: [2, 3],
     sidebar: sidebar(),
-    algolia: {
-      appId: 'UBR2AQC4NS',
-      apiKey: 'd346a02045eeeb56460d8dfca5b23f35',
-      indexName: 'v3-vcalendar',
-    },
-    carbonAds: {
-      code: 'CE7IK53U',
-      placement: 'vcalendario',
+    // Built-in search, indexed at build time (no external service)
+    search: {
+      provider: 'local',
     },
     footer: {
       message: 'Released under the MIT License.',
